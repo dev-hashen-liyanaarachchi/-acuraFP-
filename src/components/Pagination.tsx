@@ -9,6 +9,7 @@ interface PaginationProps {
   pageSize: number;
   onPageChange: (page: number) => void;
   itemLabel?: string;
+  alwaysShow?: boolean;
 }
 
 export function Pagination({
@@ -17,9 +18,10 @@ export function Pagination({
   pageSize,
   onPageChange,
   itemLabel = "items",
+  alwaysShow = false,
 }: PaginationProps) {
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
-  if (totalPages <= 1) return null;
+  if (totalItems === 0 || (!alwaysShow && totalPages <= 1)) return null;
 
   const safePage = Math.min(Math.max(1, currentPage), totalPages);
   const startIdx = (safePage - 1) * pageSize + 1;

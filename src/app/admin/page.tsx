@@ -121,7 +121,7 @@ export default function AdminPage() {
 
   // Pagination state
   const PLANS_PER_PAGE = 5;
-  const INQUIRIES_PER_PAGE = 6;
+  const INQUIRIES_PER_PAGE = 5;
   const [plansPage, setPlansPage] = useState(1);
   const [inquiriesPage, setInquiriesPage] = useState(1);
 
@@ -1096,6 +1096,7 @@ export default function AdminPage() {
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
                     itemLabel="floor plans"
+                    alwaysShow
                   />
                 </div>
               )}
@@ -1297,6 +1298,7 @@ export default function AdminPage() {
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                   itemLabel="inquiries"
+                  alwaysShow
                 />
               </div>
             )}

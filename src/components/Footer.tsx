@@ -120,8 +120,15 @@ export function Footer() {
             © {new Date().getFullYear()} acuraFP Floor Plans. Every Space Tells
             a Story. We Draw It.
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <span>Precision Real Estate Drafting</span>
+            <span className="text-white/25">·</span>
+            <span>
+              Developed by{" "}
+              <span className="font-semibold text-[#e5c984]">
+                Hash Software Solutions
+              </span>
+            </span>
           </div>
         </div>
       </div>
