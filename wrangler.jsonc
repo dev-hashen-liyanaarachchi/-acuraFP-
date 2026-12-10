@@ -2,6 +2,10 @@
   "name": "acurafp",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-07",
+  "keep_vars": true,
+  "vars": {
+    "FROM_EMAIL": "acuraFP Floor Plans <noreply@acurafp.com>"
+  },
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
