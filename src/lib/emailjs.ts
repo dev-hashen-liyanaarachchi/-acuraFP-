@@ -28,7 +28,7 @@ const ADMIN_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_ADMIN_TEMPLATE_ID ?? "
 const AUTOREPLY_TEMPLATE_ID =
   process.env.NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID ?? "";
 export const COMPANY_EMAIL =
-  process.env.NEXT_PUBLIC_COMPANY_EMAIL || "hello@acurafp.com";
+  process.env.NEXT_PUBLIC_COMPANY_EMAIL || "info@acurafp.com";
 
 export function isEmailJSConfigured(): boolean {
   return Boolean(
