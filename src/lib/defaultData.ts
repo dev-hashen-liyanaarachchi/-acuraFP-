@@ -1,95 +1,45 @@
-import type { FloorPlanItem, SiteMediaItem } from "./types";
+import type { SiteMediaItem } from "./types";
 
-export const DEFAULT_SITE_MEDIA: Record<string, SiteMediaItem> = {
-  hero_2d: {
+/**
+ * Editable website media slot definitions.
+ * Actual image URLs are loaded 100% from Supabase `site_media` table
+ * (no mock or fallback images).
+ */
+export const SITE_MEDIA_SLOTS: SiteMediaItem[] = [
+  {
     key: "hero_2d",
     label: "Hero Showcase — 2D Architectural Plan",
-    image_url: "/images/uk-2d-floorplan.jpg",
+    image_url: "",
   },
-  hero_3d: {
+  {
     key: "hero_3d",
     label: "Hero Showcase — 3D Isometric Plan",
-    image_url: "/images/au-3d-floorplan.jpg",
+    image_url: "",
   },
-  about_showcase: {
+  {
     key: "about_showcase",
     label: "About Page — Architectural Showcase",
-    image_url: "/images/es-site-plan.jpg",
+    image_url: "",
   },
-  service_2d: {
+  {
     key: "service_2d",
     label: "Service Image — 2D Floor Plans",
-    image_url: "/images/uk-2d-floorplan.jpg",
+    image_url: "",
   },
-  service_3d: {
+  {
     key: "service_3d",
     label: "Service Image — 3D Isometric Floor Plans",
-    image_url: "/images/au-3d-floorplan.jpg",
+    image_url: "",
   },
-  service_site: {
+  {
     key: "service_site",
     label: "Service Image — Site & Master Plans",
-    image_url: "/images/es-site-plan.jpg",
+    image_url: "",
   },
-  service_commercial: {
+  {
     key: "service_commercial",
     label: "Service Image — Commercial & Blueprints",
-    image_url: "/images/ca-commercial-plan.jpg",
-  },
-};
-
-export const DEFAULT_FLOOR_PLANS: FloorPlanItem[] = [
-  {
-    id: "demo-uk-detached",
-    title: "Kensington Detached Residence — 2D RICS Plan",
-    category: "2D Floor Plan",
-    country: "United Kingdom",
-    area: "2,640 sq ft / 245 m²",
-    style: "Architectural Navy & Gold CAD",
-    description:
-      "Precision RICS-aligned 2D marketing floor plan featuring dual imperial/metric dimensions, clear structural walls, door swings, compass rose, and curated interior spatial flow for a luxury London residential listing.",
-    image_url: "/images/uk-2d-floorplan.jpg",
-    featured: true,
-    sort_order: 1,
-  },
-  {
-    id: "demo-au-coastal",
-    title: "Byron Bay Coastal Villa — 3D Isometric Cutaway",
-    category: "3D Floor Plan",
-    country: "Australia",
-    area: "312 m² / 3,358 sq ft",
-    style: "Photorealistic Timber & Daylight 3D",
-    description:
-      "Furnished 3D isometric floor plan crafted for an Australian coastal agency, showcasing indoor-outdoor alfresco transitions, natural oak textures, designer kitchen island, and plunge pool orientation.",
-    image_url: "/images/au-3d-floorplan.jpg",
-    featured: true,
-    sort_order: 2,
-  },
-  {
-    id: "demo-es-villa",
-    title: "Marbella Mediterranean Estate — Master Site Plan",
-    category: "Site Plan",
-    country: "Spain",
-    area: "1,180 m² Plot / 420 m² Built",
-    style: "European Architectural Master Plan",
-    description:
-      "Full property site and ground layout rendering for a Costa del Sol villa, detailing courtyard architecture, landscaped olive groves, swimming pool terrace, driveway approach, and European metric boundaries.",
-    image_url: "/images/es-site-plan.jpg",
-    featured: true,
-    sort_order: 3,
-  },
-  {
-    id: "demo-ca-commercial",
-    title: "Toronto Executive Suite — Commercial Leasing Plan",
-    category: "Commercial",
-    country: "Canada",
-    area: "4,850 sq ft / 451 m²",
-    style: "BOMA Blueprint Vector Layout",
-    description:
-      "High-contrast architectural commercial floor plan designed for a Canadian brokerage, highlighting executive boardrooms, glass-partitioned suites, reception lounge, and clear circulation paths.",
-    image_url: "/images/ca-commercial-plan.jpg",
-    featured: true,
-    sort_order: 4,
+    image_url: "",
   },
 ];
 

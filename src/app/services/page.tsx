@@ -10,16 +10,19 @@ import {
   FileCheck2,
   Sparkles,
 } from "lucide-react";
-import { DEFAULT_SITE_MEDIA, SERVICES_CATALOG } from "@/lib/defaultData";
+import { SERVICES_CATALOG } from "@/lib/defaultData";
 import { fetchSiteMedia } from "@/lib/dataService";
 import type { SiteMediaItem } from "@/lib/types";
+import { BlueprintPlaceholder } from "@/components/BlueprintPlaceholder";
 
 export default function ServicesPage() {
-  const [siteMedia, setSiteMedia] =
-    useState<Record<string, SiteMediaItem>>(DEFAULT_SITE_MEDIA);
+  const [siteMedia, setSiteMedia] = useState<Record<string, SiteMediaItem>>({});
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchSiteMedia().then((media) => setSiteMedia(media));
+    fetchSiteMedia()
+      .then((media) => setSiteMedia(media))
+      .finally(() => setLoading(false));
   }, []);
 
   return (
@@ -30,7 +33,7 @@ export default function ServicesPage() {
           <div className="max-w-3xl space-y-5">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#c5a052]/15 border border-[#c5a052]/40 text-[#e7ca84] text-xs font-mono uppercase tracking-[0.18em]">
               <Layers className="w-3.5 h-3.5" />
-              Floor Plan & Drafting Services
+              Floor Plan &amp; Drafting Services
             </span>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
               Professional Floor Plans.
@@ -53,9 +56,7 @@ export default function ServicesPage() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-12">
           {SERVICES_CATALOG.map((service, index) => {
-            const mediaUrl =
-              siteMedia[service.mediaKey]?.image_url ||
-              "/images/uk-2d-floorplan.jpg";
+            const mediaUrl = siteMedia[service.mediaKey]?.image_url || "";
             const reversed = index % 2 === 1;
 
             return (
@@ -64,17 +65,26 @@ export default function ServicesPage() {
                 id={service.id}
                 className="scroll-mt-28 rounded-[30px] bg-white border border-[#e5e1d5] overflow-hidden shadow-[0_14px_45px_rgba(11,29,51,0.06)] grid grid-cols-1 lg:grid-cols-12"
               >
-                {/* Visual */}
+                {/* Visual (100% Live Supabase Media) */}
                 <div
                   className={`lg:col-span-5 relative bg-[#f8f7f4] min-h-[280px] ${
                     reversed ? "lg:order-2" : ""
                   }`}
                 >
-                  <img
-                    src={mediaUrl}
-                    alt={service.title}
-                    className="w-full h-full object-cover"
-                  />
+                  {loading ? (
+                    <div className="w-full h-full bg-[#efede6] animate-pulse" />
+                  ) : mediaUrl ? (
+                    <img
+                      src={mediaUrl}
+                      alt={service.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <BlueprintPlaceholder
+                      title={service.title}
+                      subtitle={`Upload via Admin → Website Images (${service.mediaKey})`}
+                    />
+                  )}
                   <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0b1d33]/90 text-[#e7ca84] text-xs font-mono">
                     <span>SERVICE {service.number}</span>
                   </div>
@@ -147,7 +157,8 @@ export default function ServicesPage() {
                 White-Label Agency Programs
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-[#0b1d33]">
-                Custom Style Templates for Real Estate Agencies & Photographers
+                Custom Style Templates for Real Estate Agencies &amp;
+                Photographers
               </h3>
               <p className="text-sm text-[#56687c] leading-relaxed">
                 Send us a sample of your current agency branding once—we build a

@@ -16,6 +16,10 @@ export function isSupabaseConfigured(): boolean {
 
 let browserClient: SupabaseClient | null = null;
 
+/**
+ * 100% live Supabase client with `cache: "no-store"` on all requests
+ * so database reads and storage queries never return stale cached data.
+ */
 export function getSupabaseClient(): SupabaseClient | null {
   if (!isSupabaseConfigured()) {
     return null;
@@ -25,6 +29,13 @@ export function getSupabaseClient(): SupabaseClient | null {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
+      },
+      global: {
+        fetch: (input, init) =>
+          fetch(input, {
+            ...init,
+            cache: "no-store",
+          }),
       },
     });
   }

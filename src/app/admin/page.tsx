@@ -21,6 +21,7 @@ import {
   ExternalLink,
   Plus,
   X,
+  RefreshCw,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import {
@@ -33,7 +34,7 @@ import {
   isEmailJSConfigured,
   COMPANY_EMAIL,
 } from "@/lib/emailjs";
-import { DEFAULT_FLOOR_PLANS, DEFAULT_SITE_MEDIA } from "@/lib/defaultData";
+import { SITE_MEDIA_SLOTS } from "@/lib/defaultData";
 import type {
   ContactInquiry,
   FloorPlanCategory,
@@ -61,10 +62,17 @@ const COUNTRIES: MarketCountry[] = [
   "International",
 ];
 
+function buildEmptyMediaMap(): Record<string, SiteMediaItem> {
+  const map: Record<string, SiteMediaItem> = {};
+  for (const slot of SITE_MEDIA_SLOTS) {
+    map[slot.key] = { ...slot };
+  }
+  return map;
+}
+
 export default function AdminPage() {
   const supabaseConfigured = isSupabaseConfigured();
   const [session, setSession] = useState<Session | null>(null);
-  const [demoMode, setDemoMode] = useState(false);
   const [authLoading, setAuthLoading] = useState(true);
 
   // Login form
@@ -80,15 +88,18 @@ export default function AdminPage() {
     text: string;
   } | null>(null);
 
-  // Data state
-  const [plans, setPlans] = useState<FloorPlanItem[]>(DEFAULT_FLOOR_PLANS);
+  // Live Supabase data state (zero mock/fallback data)
+  const [plans, setPlans] = useState<FloorPlanItem[]>([]);
   const [siteMedia, setSiteMedia] =
-    useState<Record<string, SiteMediaItem>>(DEFAULT_SITE_MEDIA);
+    useState<Record<string, SiteMediaItem>>(buildEmptyMediaMap);
   const [inquiries, setInquiries] = useState<ContactInquiry[]>([]);
   const [dataLoading, setDataLoading] = useState(false);
 
   // Portfolio upload/edit state
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingStoragePath, setEditingStoragePath] = useState<string | null>(
+    null
+  );
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState<FloorPlanCategory>("2D Floor Plan");
   const [country, setCountry] = useState<MarketCountry>("United Kingdom");
@@ -130,39 +141,12 @@ export default function AdminPage() {
     return () => subscription.unsubscribe();
   }, []);
 
-  // Load dashboard data once authenticated
+  // Load 100% live Supabase data once authenticated
   useEffect(() => {
     if (session) {
       loadSupabaseData();
-    } else if (demoMode) {
-      setPlans(DEFAULT_FLOOR_PLANS);
-      setSiteMedia(DEFAULT_SITE_MEDIA);
-      setInquiries([
-        {
-          id: "demo-inq-1",
-          name: "Charlotte Davies",
-          email: "charlotte@mayfairhomes.co.uk",
-          country: "United Kingdom",
-          service_type: "2D Architectural Floor Plans",
-          message:
-            "Hi acuraFP team, we market 15-20 London homes monthly and need RICS-compliant 2D floor plans with 24h turnaround.",
-          status: "new",
-          created_at: new Date().toISOString(),
-        },
-        {
-          id: "demo-inq-2",
-          name: "Liam Henderson",
-          email: "liam@coastalrealty.com.au",
-          country: "Australia",
-          service_type: "3D Isometric & Color Floor Plans",
-          message:
-            "Looking for furnished 3D floor plans + site layouts for luxury coastal listings in NSW.",
-          status: "replied",
-          created_at: new Date(Date.now() - 86400000).toISOString(),
-        },
-      ]);
     }
-  }, [session, demoMode]);
+  }, [session]);
 
   async function loadSupabaseData() {
     const supabase = getSupabaseClient();
@@ -182,25 +166,26 @@ export default function AdminPage() {
           .order("created_at", { ascending: false }),
       ]);
 
-      if (plansRes.data) {
-        setPlans(plansRes.data as FloorPlanItem[]);
-      }
+      if (plansRes.error) throw new Error(plansRes.error.message);
+      setPlans((plansRes.data as FloorPlanItem[]) ?? []);
 
+      const nextMedia = buildEmptyMediaMap();
       if (mediaRes.data) {
-        const merged: Record<string, SiteMediaItem> = {
-          ...DEFAULT_SITE_MEDIA,
-        };
         for (const row of mediaRes.data as SiteMediaItem[]) {
-          if (row.key) merged[row.key] = row;
+          if (row.key) nextMedia[row.key] = row;
         }
-        setSiteMedia(merged);
       }
+      setSiteMedia(nextMedia);
 
-      if (inqRes.data) {
-        setInquiries(inqRes.data as ContactInquiry[]);
-      }
-    } catch {
-      showToast("error", "Could not fetch Supabase tables. Check schema.sql.");
+      if (inqRes.error) throw new Error(inqRes.error.message);
+      setInquiries((inqRes.data as ContactInquiry[]) ?? []);
+    } catch (err) {
+      showToast(
+        "error",
+        err instanceof Error
+          ? err.message
+          : "Could not fetch Supabase tables. Check schema.sql."
+      );
     } finally {
       setDataLoading(false);
     }
@@ -211,7 +196,7 @@ export default function AdminPage() {
     const supabase = getSupabaseClient();
     if (!supabase) {
       setLoginError(
-        "Supabase is not configured yet in .env.local. Use Demo Preview Mode below or configure your keys first."
+        "Supabase environment variables are missing. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY and rebuild."
       );
       return;
     }
@@ -234,12 +219,15 @@ export default function AdminPage() {
     if (supabase && session) {
       await supabase.auth.signOut();
     }
-    setDemoMode(false);
     setSession(null);
+    setPlans([]);
+    setInquiries([]);
+    setSiteMedia(buildEmptyMediaMap());
   }
 
   function resetPlanForm() {
     setEditingId(null);
+    setEditingStoragePath(null);
     setTitle("");
     setCategory("2D Floor Plan");
     setCountry("United Kingdom");
@@ -253,6 +241,7 @@ export default function AdminPage() {
 
   function startEditingPlan(plan: FloorPlanItem) {
     setEditingId(plan.id);
+    setEditingStoragePath(plan.storage_path ?? null);
     setTitle(plan.title);
     setCategory(plan.category);
     setCountry(plan.country);
@@ -272,16 +261,13 @@ export default function AdminPage() {
     setPreviewUrl(URL.createObjectURL(file));
   }
 
-  async function uploadToStorage(
+  async function uploadToSupabaseStorage(
     file: File,
     folder: string
   ): Promise<{ publicUrl: string; storagePath: string }> {
     const supabase = getSupabaseClient();
     if (!supabase) {
-      return {
-        publicUrl: URL.createObjectURL(file),
-        storagePath: `demo/${folder}/${file.name}`,
-      };
+      throw new Error("Supabase is not connected.");
     }
 
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
@@ -290,7 +276,7 @@ export default function AdminPage() {
     const { error: uploadError } = await supabase.storage
       .from(STORAGE_BUCKET)
       .upload(storagePath, file, {
-        cacheControl: "3600",
+        cacheControl: "0",
         upsert: false,
       });
 
@@ -302,11 +288,20 @@ export default function AdminPage() {
       .from(STORAGE_BUCKET)
       .getPublicUrl(storagePath);
 
-    return { publicUrl: data.publicUrl, storagePath };
+    return {
+      publicUrl: `${data.publicUrl}?v=${Date.now()}`,
+      storagePath,
+    };
   }
 
   async function handleSavePlan(e: React.FormEvent) {
     e.preventDefault();
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      showToast("error", "Supabase is not connected.");
+      return;
+    }
+
     if (!title.trim()) {
       showToast("error", "Please enter a floor plan title.");
       return;
@@ -319,59 +314,16 @@ export default function AdminPage() {
     setSavingPlan(true);
     try {
       let imageUrl = previewUrl;
-      let storagePath: string | null | undefined = undefined;
+      let newStoragePath: string | null = null;
 
       if (selectedFile) {
-        const uploaded = await uploadToStorage(selectedFile, "floor-plans");
+        const uploaded = await uploadToSupabaseStorage(
+          selectedFile,
+          "floor-plans"
+        );
         imageUrl = uploaded.publicUrl;
-        storagePath = uploaded.storagePath;
+        newStoragePath = uploaded.storagePath;
       }
-
-      if (demoMode && !session) {
-        if (editingId) {
-          setPlans((prev) =>
-            prev.map((item) =>
-              item.id === editingId
-                ? {
-                    ...item,
-                    title: title.trim(),
-                    category,
-                    country,
-                    area: area.trim(),
-                    style: style.trim(),
-                    description: description.trim(),
-                    featured,
-                    image_url: imageUrl,
-                  }
-                : item
-            )
-          );
-          showToast("success", "Demo floor plan updated locally.");
-        } else {
-          const newItem: FloorPlanItem = {
-            id: `demo-${Date.now()}`,
-            title: title.trim(),
-            category,
-            country,
-            area: area.trim(),
-            style: style.trim(),
-            description: description.trim(),
-            featured,
-            image_url: imageUrl,
-            created_at: new Date().toISOString(),
-          };
-          setPlans((prev) => [newItem, ...prev]);
-          showToast(
-            "success",
-            "Demo floor plan added! Connect Supabase to persist live."
-          );
-        }
-        resetPlanForm();
-        return;
-      }
-
-      const supabase = getSupabaseClient();
-      if (!supabase) throw new Error("Supabase not connected.");
 
       if (editingId) {
         const updatePayload: Record<string, unknown> = {
@@ -384,14 +336,24 @@ export default function AdminPage() {
           featured,
           image_url: imageUrl,
         };
-        if (storagePath) updatePayload.storage_path = storagePath;
+        if (newStoragePath) {
+          updatePayload.storage_path = newStoragePath;
+        }
 
         const { error } = await supabase
           .from("floor_plans")
           .update(updatePayload)
           .eq("id", editingId);
         if (error) throw new Error(error.message);
-        showToast("success", "Floor plan updated and published live!");
+
+        // Clean up previous file from Supabase Storage to save 1 GB free space
+        if (newStoragePath && editingStoragePath) {
+          await supabase.storage
+            .from(STORAGE_BUCKET)
+            .remove([editingStoragePath]);
+        }
+
+        showToast("success", "Floor plan updated and saved to Supabase!");
       } else {
         const { error } = await supabase.from("floor_plans").insert([
           {
@@ -403,11 +365,11 @@ export default function AdminPage() {
             description: description.trim(),
             featured,
             image_url: imageUrl,
-            storage_path: storagePath ?? null,
+            storage_path: newStoragePath,
           },
         ]);
         if (error) throw new Error(error.message);
-        showToast("success", "New floor plan uploaded and published live!");
+        showToast("success", "New floor plan uploaded to Supabase!");
       }
 
       resetPlanForm();
@@ -427,12 +389,6 @@ export default function AdminPage() {
       return;
     }
 
-    if (demoMode && !session) {
-      setPlans((prev) => prev.filter((p) => p.id !== plan.id));
-      showToast("success", "Deleted from demo preview.");
-      return;
-    }
-
     const supabase = getSupabaseClient();
     if (!supabase) return;
 
@@ -446,7 +402,7 @@ export default function AdminPage() {
         .eq("id", plan.id);
       if (error) throw new Error(error.message);
       setPlans((prev) => prev.filter((p) => p.id !== plan.id));
-      showToast("success", "Floor plan deleted.");
+      showToast("success", "Floor plan & storage image deleted.");
     } catch (err) {
       showToast(
         "error",
@@ -456,16 +412,9 @@ export default function AdminPage() {
   }
 
   async function handleToggleFeatured(plan: FloorPlanItem) {
-    const nextVal = !plan.featured;
-    if (demoMode && !session) {
-      setPlans((prev) =>
-        prev.map((p) => (p.id === plan.id ? { ...p, featured: nextVal } : p))
-      );
-      return;
-    }
-
     const supabase = getSupabaseClient();
     if (!supabase) return;
+    const nextVal = !plan.featured;
 
     const { error } = await supabase
       .from("floor_plans")
@@ -486,25 +435,13 @@ export default function AdminPage() {
     file: File | undefined
   ) {
     if (!file) return;
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+
     setUploadingMediaKey(mediaItem.key);
     try {
-      const uploaded = await uploadToStorage(file, "site-media");
-
-      if (demoMode && !session) {
-        setSiteMedia((prev) => ({
-          ...prev,
-          [mediaItem.key]: {
-            ...mediaItem,
-            image_url: uploaded.publicUrl,
-            storage_path: uploaded.storagePath,
-          },
-        }));
-        showToast("success", `Preview image updated for ${mediaItem.label}.`);
-        return;
-      }
-
-      const supabase = getSupabaseClient();
-      if (!supabase) throw new Error("Supabase not connected.");
+      const previousPath = mediaItem.storage_path;
+      const uploaded = await uploadToSupabaseStorage(file, "site-media");
 
       const { error } = await supabase.from("site_media").upsert(
         {
@@ -518,7 +455,13 @@ export default function AdminPage() {
       );
 
       if (error) throw new Error(error.message);
-      showToast("success", `${mediaItem.label} updated across the website!`);
+
+      // Remove old file from Supabase Storage to keep 1 GB bucket clean
+      if (previousPath && previousPath !== uploaded.storagePath) {
+        await supabase.storage.from(STORAGE_BUCKET).remove([previousPath]);
+      }
+
+      showToast("success", `${mediaItem.label} updated live in Supabase!`);
       await loadSupabaseData();
     } catch (err) {
       showToast(
@@ -530,16 +473,44 @@ export default function AdminPage() {
     }
   }
 
+  async function handleClearSiteMedia(mediaItem: SiteMediaItem) {
+    if (!mediaItem.image_url) return;
+    if (!window.confirm(`Remove uploaded image for "${mediaItem.label}"?`)) {
+      return;
+    }
+
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+
+    setUploadingMediaKey(mediaItem.key);
+    try {
+      if (mediaItem.storage_path) {
+        await supabase.storage
+          .from(STORAGE_BUCKET)
+          .remove([mediaItem.storage_path]);
+      }
+      const { error } = await supabase
+        .from("site_media")
+        .delete()
+        .eq("key", mediaItem.key);
+      if (error) throw new Error(error.message);
+
+      showToast("success", `Removed image from ${mediaItem.label}.`);
+      await loadSupabaseData();
+    } catch (err) {
+      showToast(
+        "error",
+        err instanceof Error ? err.message : "Failed to remove image."
+      );
+    } finally {
+      setUploadingMediaKey(null);
+    }
+  }
+
   async function handleUpdateInquiryStatus(
     id: string,
     status: ContactInquiry["status"]
   ) {
-    if (demoMode && !session) {
-      setInquiries((prev) =>
-        prev.map((inq) => (inq.id === id ? { ...inq, status } : inq))
-      );
-      return;
-    }
     const supabase = getSupabaseClient();
     if (!supabase) return;
     const { error } = await supabase
@@ -555,10 +526,6 @@ export default function AdminPage() {
 
   async function handleDeleteInquiry(id: string) {
     if (!window.confirm("Delete this client inquiry?")) return;
-    if (demoMode && !session) {
-      setInquiries((prev) => prev.filter((inq) => inq.id !== id));
-      return;
-    }
     const supabase = getSupabaseClient();
     if (!supabase) return;
     const { error } = await supabase
@@ -580,9 +547,9 @@ export default function AdminPage() {
   }
 
   // ===========================================================================
-  // ADMIN LOGIN GATE
+  // ADMIN LOGIN GATE (100% Live Supabase Auth — No Demo Mode)
   // ===========================================================================
-  if (!session && !demoMode) {
+  if (!session) {
     return (
       <div className="min-h-screen bg-[#0b1d33] bg-blueprint-grid flex flex-col items-center justify-center p-5">
         <div className="w-full max-w-md space-y-6">
@@ -602,23 +569,22 @@ export default function AdminPage() {
                   acuraFP Admin Portal
                 </h1>
                 <p className="text-xs text-[#5c6d82]">
-                  Manage floor plan uploads, website media &amp; client inquiries
+                  Manage live Supabase floor plans, website images &amp; client
+                  inquiries
                 </p>
               </div>
             </div>
 
             {!supabaseConfigured && (
-              <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-1.5">
+              <div className="rounded-2xl bg-rose-50 border border-rose-200 p-4 text-xs text-rose-900 space-y-1.5">
                 <p className="font-bold flex items-center gap-1.5">
-                  <AlertCircle className="w-4 h-4 text-amber-600" />
-                  Supabase Keys Not Connected Yet
+                  <AlertCircle className="w-4 h-4 text-rose-600" />
+                  Supabase Environment Variables Missing
                 </p>
                 <p className="leading-relaxed">
                   Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-                  <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> in{" "}
-                  <code>.env.local</code> and run <code>supabase/schema.sql</code>{" "}
-                  for live persistence—or preview the dashboard right now in
-                  Demo Mode.
+                  <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> in your build
+                  environment and rebuild to enable Admin login.
                 </p>
               </div>
             )}
@@ -667,18 +633,6 @@ export default function AdminPage() {
                 <span>Sign In with Supabase</span>
               </button>
             </form>
-
-            {!supabaseConfigured && (
-              <div className="pt-4 border-t border-[#efede6]">
-                <button
-                  type="button"
-                  onClick={() => setDemoMode(true)}
-                  className="w-full py-3 rounded-full bg-[#c5a052] text-[#0b1d33] text-sm font-bold hover:bg-[#dcb96d] transition-colors"
-                >
-                  Open Admin Panel in Demo Preview Mode
-                </button>
-              </div>
-            )}
           </div>
 
           <div className="text-center">
@@ -696,7 +650,7 @@ export default function AdminPage() {
   }
 
   // ===========================================================================
-  // AUTHENTICATED ADMIN DASHBOARD
+  // AUTHENTICATED LIVE SUPABASE ADMIN DASHBOARD
   // ===========================================================================
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-[#0b1d33]">
@@ -705,12 +659,26 @@ export default function AdminPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <BrandLogo variant="dark" />
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c5a052]/15 border border-[#c5a052]/40 text-[#e7ca84] text-[11px] font-mono">
-              {demoMode && !session ? "DEMO PREVIEW" : "LIVE SUPABASE ADMIN"}
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-mono">
+              LIVE SUPABASE · NO CACHE
             </span>
           </div>
 
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={loadSupabaseData}
+              disabled={dataLoading}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors"
+              title="Refresh live data from Supabase"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 text-[#c5a052] ${
+                  dataLoading ? "animate-spin" : ""
+                }`}
+              />
+              <span className="hidden sm:inline">Refresh</span>
+            </button>
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors"
@@ -775,7 +743,7 @@ export default function AdminPage() {
             },
             {
               id: "integrations" as const,
-              label: "Setup & Status",
+              label: "System Status",
               icon: Settings,
             },
           ].map((tab) => {
@@ -833,7 +801,6 @@ export default function AdminPage() {
               </div>
 
               <form onSubmit={handleSavePlan} className="space-y-4">
-                {/* Image Upload Dropzone */}
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#0b1d33] mb-2">
                     Floor Plan Image {editingId ? "(Optional to replace)" : "*"}
@@ -857,7 +824,7 @@ export default function AdminPage() {
                           Click to upload floor plan image
                         </p>
                         <p className="text-xs text-[#7d8da1]">
-                          PNG, JPG, or WebP (2D / 3D / Site / Commercial)
+                          Stored directly in Supabase Storage (acurafp-media)
                         </p>
                       </div>
                     )}
@@ -1000,7 +967,7 @@ export default function AdminPage() {
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold text-[#0b1d33]">
-                  Published Portfolio Plans
+                  Live Supabase Floor Plans
                 </h2>
                 {dataLoading && (
                   <Loader2 className="w-4 h-4 animate-spin text-[#c5a052]" />
@@ -1009,8 +976,8 @@ export default function AdminPage() {
 
               {plans.length === 0 ? (
                 <div className="rounded-3xl bg-white border border-[#e5e1d5] p-10 text-center text-sm text-[#5c6d82]">
-                  No floor plans uploaded yet. Use the form on the left to
-                  publish your first project!
+                  No floor plans in Supabase yet. Upload your first real floor
+                  plan using the form on the left!
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -1061,7 +1028,9 @@ export default function AdminPage() {
                           >
                             <Star
                               className={`w-3.5 h-3.5 ${
-                                plan.featured ? "fill-[#c5a052] text-[#c5a052]" : ""
+                                plan.featured
+                                  ? "fill-[#c5a052] text-[#c5a052]"
+                                  : ""
                               }`}
                             />
                             <span>{plan.featured ? "Featured" : "Feature"}</span>
@@ -1104,58 +1073,86 @@ export default function AdminPage() {
                 Website Hero, About &amp; Services Images
               </h2>
               <p className="text-sm text-[#5c6d82] mt-1">
-                Upload a replacement image for any section below—changes sync
-                automatically across the live website via Supabase Storage.
+                Every image below is stored 100% in Supabase Storage (
+                <code>acurafp-media</code>). Replacing an image automatically
+                deletes the old file to preserve your 1 GB free storage.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {Object.values(siteMedia).map((item) => {
+              {SITE_MEDIA_SLOTS.map((slot) => {
+                const item = siteMedia[slot.key] ?? slot;
                 const isUploading = uploadingMediaKey === item.key;
                 return (
                   <div
                     key={item.key}
                     className="rounded-3xl bg-white border border-[#e5e1d5] overflow-hidden shadow-xs flex flex-col"
                   >
-                    <div className="aspect-[16/10] bg-[#f8f7f4] relative">
-                      <img
-                        src={item.image_url}
-                        alt={item.label}
-                        className="w-full h-full object-cover"
-                      />
+                    <div className="aspect-[16/10] bg-[#f8f7f4] relative flex items-center justify-center">
+                      {item.image_url ? (
+                        <img
+                          src={item.image_url}
+                          alt={item.label}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="text-center p-4 text-xs text-[#7d8da1] space-y-1.5">
+                          <ImageIcon className="w-7 h-7 mx-auto text-[#c5a052]/70" />
+                          <p className="font-semibold text-[#0b1d33]">
+                            No Image Uploaded Yet
+                          </p>
+                          <p>Upload an image below to show live</p>
+                        </div>
+                      )}
                       <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0b1d33]/85 text-[#e7ca84] text-[10px] font-mono">
                         {item.key}
                       </span>
                     </div>
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                      <div>
-                        <h3 className="text-sm font-bold text-[#0b1d33]">
-                          {item.label}
-                        </h3>
-                      </div>
+                      <h3 className="text-sm font-bold text-[#0b1d33]">
+                        {item.label}
+                      </h3>
 
-                      <label className="cursor-pointer inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-full bg-[#0b1d33] text-white text-xs font-bold hover:bg-[#143052] transition-colors">
-                        {isUploading ? (
-                          <>
-                            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#c5a052]" />
-                            <span>Uploading...</span>
-                          </>
-                        ) : (
-                          <>
-                            <Upload className="w-3.5 h-3.5 text-[#c5a052]" />
-                            <span>Upload Replacement Image</span>
-                          </>
+                      <div className="flex items-center gap-2">
+                        <label className="cursor-pointer flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#0b1d33] text-white text-xs font-bold hover:bg-[#143052] transition-colors">
+                          {isUploading ? (
+                            <>
+                              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#c5a052]" />
+                              <span>Uploading...</span>
+                            </>
+                          ) : (
+                            <>
+                              <Upload className="w-3.5 h-3.5 text-[#c5a052]" />
+                              <span>
+                                {item.image_url
+                                  ? "Replace Image"
+                                  : "Upload Image"}
+                              </span>
+                            </>
+                          )}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            disabled={isUploading}
+                            onChange={(e) =>
+                              handleReplaceSiteMedia(item, e.target.files?.[0])
+                            }
+                            className="hidden"
+                          />
+                        </label>
+
+                        {item.image_url && (
+                          <button
+                            type="button"
+                            disabled={isUploading}
+                            onClick={() => handleClearSiteMedia(item)}
+                            className="p-2.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 transition-colors"
+                            title="Remove uploaded image"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
                         )}
-                        <input
-                          type="file"
-                          accept="image/*"
-                          disabled={isUploading}
-                          onChange={(e) =>
-                            handleReplaceSiteMedia(item, e.target.files?.[0])
-                          }
-                          className="hidden"
-                        />
-                      </label>
+                      </div>
                     </div>
                   </div>
                 );
@@ -1170,13 +1167,13 @@ export default function AdminPage() {
         {activeTab === "inquiries" && (
           <div className="space-y-4">
             <h2 className="text-xl font-bold text-[#0b1d33]">
-              Contact Us Inquiries
+              Live Contact Us Inquiries
             </h2>
 
             {inquiries.length === 0 ? (
               <div className="rounded-3xl bg-white border border-[#e5e1d5] p-12 text-center text-sm text-[#5c6d82]">
                 No client inquiries recorded yet. Messages submitted from the
-                Contact Us page will appear here automatically.
+                Contact Us page will appear here live from Supabase.
               </div>
             ) : (
               <div className="space-y-4">
@@ -1256,34 +1253,35 @@ export default function AdminPage() {
         )}
 
         {/* ===================================================================
-            TAB 4: INTEGRATIONS & CONFIGURATION STATUS
+            TAB 4: SYSTEM STATUS
         ==================================================================== */}
         {activeTab === "integrations" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="rounded-3xl bg-white border border-[#e5e1d5] p-7 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-lg text-[#0b1d33]">
-                  Supabase Database &amp; Storage
+                  Supabase Live Database &amp; Storage (1 GB)
                 </h3>
-                <span
-                  className={`px-3 py-1 rounded-full text-xs font-mono font-bold ${
-                    supabaseConfigured
-                      ? "bg-emerald-100 text-emerald-800"
-                      : "bg-amber-100 text-amber-800"
-                  }`}
-                >
-                  {supabaseConfigured ? "CONNECTED" : "PENDING KEYS"}
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">
+                  100% LIVE
                 </span>
               </div>
               <p className="text-sm text-[#56687c] leading-relaxed">
-                Powers Admin login, live floor plan image uploads (
-                <code>acurafp-media</code> bucket), editable website media, and
-                stored Contact Us inquiries.
+                All portfolio floor plans, editable site images, and contact
+                inquiries run strictly against Supabase with{" "}
+                <code>cache: &quot;no-store&quot;</code> and zero mock or local
+                storage caching. Old storage files are automatically cleaned up
+                when images are replaced or deleted.
               </p>
               <div className="rounded-xl bg-[#f8f7f4] border border-[#ece8dd] p-4 text-xs font-mono space-y-1 text-[#33455b]">
-                <p>1. Open Supabase SQL Editor &amp; run supabase/schema.sql</p>
-                <p>2. Add Admin user under Authentication → Users</p>
-                <p>3. Paste URL &amp; Anon Key into .env.local</p>
+                <p>Storage Bucket: {STORAGE_BUCKET}</p>
+                <p>Published Floor Plans: {plans.length}</p>
+                <p>
+                  Uploaded Site Media Slots:{" "}
+                  {Object.values(siteMedia).filter((m) => m.image_url).length} /{" "}
+                  {SITE_MEDIA_SLOTS.length}
+                </p>
+                <p>Stored Inquiries: {inquiries.length}</p>
               </div>
             </div>
 
@@ -1309,13 +1307,13 @@ export default function AdminPage() {
               <div className="rounded-xl bg-[#f8f7f4] border border-[#ece8dd] p-4 text-xs font-mono space-y-1 text-[#33455b]">
                 <p>
                   Company Notification Template:{" "}
-                  {isEmailJSConfigured() ? "Configured" : "Add in .env.local"}
+                  {isEmailJSConfigured() ? "Configured" : "Pending"}
                 </p>
                 <p>
                   Client Thank-You Auto-Reply:{" "}
-                  {isAutoReplyConfigured() ? "Configured" : "Add in .env.local"}
+                  {isAutoReplyConfigured() ? "Configured" : "Pending"}
                 </p>
-                <p>See SETUP_GUIDE.md for exact EmailJS template variables.</p>
+                <p>Add EmailJS keys in Cloudflare Builds → Variables.</p>
               </div>
             </div>
           </div>

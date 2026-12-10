@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Eye, Globe2, Layers, ArrowUpRight, Sparkles } from "lucide-react";
-import { DEFAULT_FLOOR_PLANS } from "@/lib/defaultData";
 import { fetchFloorPlans } from "@/lib/dataService";
 import type { FloorPlanItem } from "@/lib/types";
 import { FloorPlanLightbox } from "@/components/FloorPlanLightbox";
@@ -27,7 +26,7 @@ const COUNTRIES = [
 ];
 
 export default function PortfolioPage() {
-  const [plans, setPlans] = useState<FloorPlanItem[]>(DEFAULT_FLOOR_PLANS);
+  const [plans, setPlans] = useState<FloorPlanItem[]>([]);
   const [category, setCategory] = useState("All");
   const [country, setCountry] = useState("All Markets");
   const [selectedPlan, setSelectedPlan] = useState<FloorPlanItem | null>(null);
@@ -136,22 +135,27 @@ export default function PortfolioPage() {
           ) : filtered.length === 0 ? (
             <div className="rounded-3xl bg-white border border-[#e5e1d5] p-14 text-center space-y-4">
               <p className="text-lg font-bold text-[#0b1d33]">
-                No floor plans match this filter yet.
+                {plans.length === 0
+                  ? "No floor plans have been published yet."
+                  : "No floor plans match this filter."}
               </p>
               <p className="text-sm text-[#5c6d82]">
-                Reset filters to view all published floor plans, or contact us
-                to request a bespoke sample for your region.
+                {plans.length === 0
+                  ? "Publish real floor plan projects through the acuraFP Admin Panel and they will appear here live."
+                  : "Reset filters to view all published floor plans, or contact us to request a bespoke sample for your region."}
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setCategory("All");
-                  setCountry("All Markets");
-                }}
-                className="px-5 py-2.5 rounded-full bg-[#0b1d33] text-white text-xs font-semibold"
-              >
-                Reset All Filters
-              </button>
+              {plans.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCategory("All");
+                    setCountry("All Markets");
+                  }}
+                  className="px-5 py-2.5 rounded-full bg-[#0b1d33] text-white text-xs font-semibold"
+                >
+                  Reset All Filters
+                </button>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">

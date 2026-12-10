@@ -18,14 +18,13 @@ import {
   Eye,
 } from "lucide-react";
 import {
-  DEFAULT_FLOOR_PLANS,
-  DEFAULT_SITE_MEDIA,
   INTERNATIONAL_MARKETS,
   SERVICES_CATALOG,
 } from "@/lib/defaultData";
 import { fetchFloorPlans, fetchSiteMedia } from "@/lib/dataService";
 import type { FloorPlanItem, SiteMediaItem } from "@/lib/types";
 import { FloorPlanLightbox } from "@/components/FloorPlanLightbox";
+import { BlueprintPlaceholder } from "@/components/BlueprintPlaceholder";
 
 const PORTFOLIO_FILTERS = [
   "All",
@@ -37,27 +36,39 @@ const PORTFOLIO_FILTERS = [
 
 export default function HomePage() {
   const [heroMode, setHeroMode] = useState<"2d" | "3d">("2d");
-  const [floorPlans, setFloorPlans] =
-    useState<FloorPlanItem[]>(DEFAULT_FLOOR_PLANS);
-  const [siteMedia, setSiteMedia] =
-    useState<Record<string, SiteMediaItem>>(DEFAULT_SITE_MEDIA);
+  const [floorPlans, setFloorPlans] = useState<FloorPlanItem[]>([]);
+  const [plansLoading, setPlansLoading] = useState(true);
+  const [siteMedia, setSiteMedia] = useState<Record<string, SiteMediaItem>>({});
+  const [mediaLoading, setMediaLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState<string>("All");
   const [selectedPlan, setSelectedPlan] = useState<FloorPlanItem | null>(null);
 
   useEffect(() => {
-    fetchFloorPlans().then(({ items }) => setFloorPlans(items));
-    fetchSiteMedia().then((media) => setSiteMedia(media));
+    fetchFloorPlans()
+      .then(({ items }) => setFloorPlans(items))
+      .finally(() => setPlansLoading(false));
+
+    fetchSiteMedia()
+      .then((media) => setSiteMedia(media))
+      .finally(() => setMediaLoading(false));
   }, []);
+
+  const featuredOrAll = floorPlans.some((p) => p.featured)
+    ? [
+        ...floorPlans.filter((p) => p.featured),
+        ...floorPlans.filter((p) => !p.featured),
+      ]
+    : floorPlans;
 
   const filteredPlans =
     activeFilter === "All"
-      ? floorPlans.slice(0, 6)
-      : floorPlans.filter((p) => p.category === activeFilter).slice(0, 6);
+      ? featuredOrAll.slice(0, 6)
+      : featuredOrAll.filter((p) => p.category === activeFilter).slice(0, 6);
 
   const heroImageUrl =
     heroMode === "2d"
-      ? siteMedia.hero_2d?.image_url || "/images/uk-2d-floorplan.jpg"
-      : siteMedia.hero_3d?.image_url || "/images/au-3d-floorplan.jpg";
+      ? siteMedia.hero_2d?.image_url || ""
+      : siteMedia.hero_3d?.image_url || "";
 
   return (
     <div className="bg-[#fcfbf9]">
@@ -65,7 +76,6 @@ export default function HomePage() {
           HERO SECTION — Architectural Drafting Studio Luxury
       ====================================================================== */}
       <section className="relative overflow-hidden bg-drafting-grid border-b border-[#e5e2da]">
-        {/* Decorative warm gold atmospheric glow */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-32 right-0 w-[560px] h-[560px] rounded-full bg-[#c5a052]/10 blur-3xl"
@@ -157,7 +167,7 @@ export default function HomePage() {
               </div>
             </motion.div>
 
-            {/* Right Interactive Architectural Viewer */}
+            {/* Right Interactive Architectural Viewer (100% Live Supabase Media) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -171,8 +181,8 @@ export default function HomePage() {
                     <Compass className="w-4 h-4 text-[#c5a052]" />
                     <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-[#5c6d82]">
                       {heroMode === "2d"
-                        ? "SPEC 01 · UK 2D RICS ARCHITECTURAL"
-                        : "SPEC 02 · AU 3D ISOMETRIC RENDER"}
+                        ? "SPEC 01 · 2D ARCHITECTURAL CAD"
+                        : "SPEC 02 · 3D ISOMETRIC RENDER"}
                     </span>
                   </div>
 
@@ -205,22 +215,35 @@ export default function HomePage() {
 
                 {/* Live Floor Plan Stage */}
                 <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#f8f7f4] border border-[#ece8dd]">
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={heroMode}
-                      src={heroImageUrl}
-                      alt={
+                  {mediaLoading ? (
+                    <div className="w-full h-full bg-[#efede6] animate-pulse" />
+                  ) : heroImageUrl ? (
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={`${heroMode}-${heroImageUrl}`}
+                        src={heroImageUrl}
+                        alt={
+                          heroMode === "2d"
+                            ? "acuraFP 2D Architectural Floor Plan"
+                            : "acuraFP 3D Isometric Floor Plan"
+                        }
+                        initial={{ opacity: 0, scale: 1.03 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.98 }}
+                        transition={{ duration: 0.35 }}
+                        className="w-full h-full object-cover"
+                      />
+                    </AnimatePresence>
+                  ) : (
+                    <BlueprintPlaceholder
+                      title={
                         heroMode === "2d"
-                          ? "acuraFP 2D Architectural Floor Plan"
-                          : "acuraFP 3D Isometric Floor Plan"
+                          ? "2D Architectural Floor Plan Showcase"
+                          : "3D Isometric Floor Plan Showcase"
                       }
-                      initial={{ opacity: 0, scale: 1.03 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.35 }}
-                      className="w-full h-full object-cover"
+                      subtitle="Upload your live floor plan image in Admin → Website Images"
                     />
-                  </AnimatePresence>
+                  )}
 
                   {/* Floating Dimension Tag */}
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#0b1d33]/88 backdrop-blur-md text-white border border-[#c5a052]/30">
@@ -228,8 +251,8 @@ export default function HomePage() {
                       <Ruler className="w-3.5 h-3.5 text-[#c5a052]" />
                       <span className="font-mono">
                         {heroMode === "2d"
-                          ? "2,640 SQ FT / 245 M² · SCALE 1:100"
-                          : "312 M² COASTAL RESIDENCE · FULL 3D"}
+                          ? "PRECISION 2D CAD · RICS / PCA / RMS"
+                          : "PHOTOREALISTIC 3D FLOOR PLAN"}
                       </span>
                     </div>
                     <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-[#c5a052]/20 text-[#e7ca84] text-[10px] font-mono uppercase">
@@ -242,7 +265,7 @@ export default function HomePage() {
                 <div className="mt-4 flex items-center justify-between text-xs text-[#5c6d82]">
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#c5a052]" />
-                    Dual Imperial & Metric Compliance
+                    Dual Imperial &amp; Metric Compliance
                   </span>
                   <Link
                     href="/services"
@@ -310,7 +333,7 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          EDITORIAL VALUE PROPOSITION — User's Exact Brand Narrative
+          EDITORIAL VALUE PROPOSITION
       ====================================================================== */}
       <section className="py-20 lg:py-28 bg-[#fcfbf9]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
@@ -391,7 +414,7 @@ export default function HomePage() {
                   href="/about"
                   className="inline-flex items-center gap-2 text-sm font-bold text-[#0b1d33] hover:text-[#a6823a] transition-colors"
                 >
-                  <span>Discover Our Colombo Studio & Standards</span>
+                  <span>Discover Our Colombo Studio &amp; Standards</span>
                   <ArrowRight className="w-4 h-4 text-[#c5a052]" />
                 </Link>
               </div>
@@ -401,7 +424,7 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          FEATURED PORTFOLIO SHOWCASE (Supabase Live-Synced)
+          FEATURED PORTFOLIO SHOWCASE (100% Live Supabase — Zero Mock Data)
       ====================================================================== */}
       <section className="py-20 bg-[#f6f4ee] border-y border-[#e6e2d6]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
@@ -434,53 +457,91 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-7">
-            {filteredPlans.map((plan) => (
-              <div
-                key={plan.id}
-                onClick={() => setSelectedPlan(plan)}
-                className="group cursor-pointer rounded-3xl bg-white border border-[#e5e1d5] overflow-hidden shadow-xs hover:shadow-[0_20px_50px_rgba(11,29,51,0.1)] hover:border-[#c5a052]/60 transition-all duration-300 flex flex-col"
-              >
-                <div className="relative aspect-[16/10] bg-[#f8f7f4] overflow-hidden">
-                  <img
-                    src={plan.image_url}
-                    alt={plan.title}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                  />
-                  <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[#0b1d33]/90 text-[#e7ca84] text-[11px] font-mono uppercase">
-                      {plan.category}
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-white/95 text-[#0b1d33] text-[11px] font-semibold shadow-xs">
-                      {plan.country}
-                    </span>
-                  </div>
-                  <div className="absolute inset-0 bg-[#0b1d33]/0 group-hover:bg-[#0b1d33]/25 transition-colors flex items-center justify-center">
-                    <span className="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#0b1d33] text-xs font-bold shadow-lg">
-                      <Eye className="w-3.5 h-3.5 text-[#c5a052]" />
-                      Inspect Plan
-                    </span>
-                  </div>
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between gap-4">
-                  <div>
-                    <h3 className="text-lg font-bold text-[#0b1d33] group-hover:text-[#a6823a] transition-colors">
-                      {plan.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-[#56687c] line-clamp-2 leading-relaxed">
-                      {plan.description}
-                    </p>
-                  </div>
-                  <div className="pt-4 border-t border-[#f0ede5] flex items-center justify-between text-xs font-mono text-[#5c6d82]">
-                    <span>{plan.area || "Custom Scale"}</span>
-                    <span className="text-[#a6823a] font-semibold">
-                      {plan.style || "Precision Vector"}
-                    </span>
-                  </div>
-                </div>
+          {plansLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+              {[1, 2].map((n) => (
+                <div
+                  key={n}
+                  className="h-96 rounded-3xl bg-[#ebe7dc] animate-pulse"
+                />
+              ))}
+            </div>
+          ) : filteredPlans.length === 0 ? (
+            <div className="rounded-3xl bg-white border border-[#e5e1d5] p-12 text-center space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#f6eedb] text-[#a6823a] flex items-center justify-center mx-auto">
+                <Layers className="w-5 h-5" />
               </div>
-            ))}
-          </div>
+              <h3 className="text-lg font-bold text-[#0b1d33]">
+                {floorPlans.length === 0
+                  ? "New Floor Plans Coming Soon"
+                  : `No "${activeFilter}" floor plans published yet`}
+              </h3>
+              <p className="text-sm text-[#5c6d82] max-w-md mx-auto">
+                {floorPlans.length === 0
+                  ? "Our live portfolio showcases real completed projects published directly by our Colombo studio."
+                  : "Try selecting another category or view all published floor plans."}
+              </p>
+              {activeFilter !== "All" && (
+                <button
+                  type="button"
+                  onClick={() => setActiveFilter("All")}
+                  className="px-5 py-2.5 rounded-full bg-[#0b1d33] text-white text-xs font-semibold"
+                >
+                  Show All Categories
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-7">
+              {filteredPlans.map((plan) => (
+                <div
+                  key={plan.id}
+                  onClick={() => setSelectedPlan(plan)}
+                  className="group cursor-pointer rounded-3xl bg-white border border-[#e5e1d5] overflow-hidden shadow-xs hover:shadow-[0_20px_50px_rgba(11,29,51,0.1)] hover:border-[#c5a052]/60 transition-all duration-300 flex flex-col"
+                >
+                  <div className="relative aspect-[16/10] bg-[#f8f7f4] overflow-hidden">
+                    <img
+                      src={plan.image_url}
+                      alt={plan.title}
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                    <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                      <span className="px-3 py-1 rounded-full bg-[#0b1d33]/90 text-[#e7ca84] text-[11px] font-mono uppercase">
+                        {plan.category}
+                      </span>
+                      <span className="px-3 py-1 rounded-full bg-white/95 text-[#0b1d33] text-[11px] font-semibold shadow-xs">
+                        {plan.country}
+                      </span>
+                    </div>
+                    <div className="absolute inset-0 bg-[#0b1d33]/0 group-hover:bg-[#0b1d33]/25 transition-colors flex items-center justify-center">
+                      <span className="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#0b1d33] text-xs font-bold shadow-lg">
+                        <Eye className="w-3.5 h-3.5 text-[#c5a052]" />
+                        Inspect Plan
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                    <div>
+                      <h3 className="text-lg font-bold text-[#0b1d33] group-hover:text-[#a6823a] transition-colors">
+                        {plan.title}
+                      </h3>
+                      {plan.description && (
+                        <p className="mt-2 text-sm text-[#56687c] line-clamp-2 leading-relaxed">
+                          {plan.description}
+                        </p>
+                      )}
+                    </div>
+                    <div className="pt-4 border-t border-[#f0ede5] flex items-center justify-between text-xs font-mono text-[#5c6d82]">
+                      <span>{plan.area || "Custom Scale"}</span>
+                      <span className="text-[#a6823a] font-semibold">
+                        {plan.style || "Precision Vector"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           <div className="mt-10 text-center">
             <Link

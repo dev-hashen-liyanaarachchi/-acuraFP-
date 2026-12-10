@@ -12,23 +12,22 @@ import {
   Compass,
   CheckCircle2,
 } from "lucide-react";
-import {
-  DEFAULT_SITE_MEDIA,
-  INTERNATIONAL_MARKETS,
-} from "@/lib/defaultData";
+import { INTERNATIONAL_MARKETS } from "@/lib/defaultData";
 import { fetchSiteMedia } from "@/lib/dataService";
 import type { SiteMediaItem } from "@/lib/types";
+import { BlueprintPlaceholder } from "@/components/BlueprintPlaceholder";
 
 export default function AboutPage() {
-  const [siteMedia, setSiteMedia] =
-    useState<Record<string, SiteMediaItem>>(DEFAULT_SITE_MEDIA);
+  const [siteMedia, setSiteMedia] = useState<Record<string, SiteMediaItem>>({});
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchSiteMedia().then((media) => setSiteMedia(media));
+    fetchSiteMedia()
+      .then((media) => setSiteMedia(media))
+      .finally(() => setLoading(false));
   }, []);
 
-  const showcaseImage =
-    siteMedia.about_showcase?.image_url || "/images/es-site-plan.jpg";
+  const showcaseImage = siteMedia.about_showcase?.image_url || "";
 
   return (
     <div className="bg-[#fcfbf9]">
@@ -63,7 +62,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#a6823a] font-semibold">
-                Our Story & Mission
+                Our Story &amp; Mission
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#0b1d33] tracking-tight leading-tight">
                 Your Space. Our Expertise.
@@ -106,11 +105,20 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <div className="cad-frame rounded-3xl bg-white p-4 sm:p-5 border border-[#e3decb] shadow-[0_20px_60px_rgba(11,29,51,0.09)]">
                 <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-[#f8f7f4]">
-                  <img
-                    src={showcaseImage}
-                    alt="acuraFP International Architectural Drafting"
-                    className="w-full h-full object-cover"
-                  />
+                  {loading ? (
+                    <div className="w-full h-full bg-[#efede6] animate-pulse" />
+                  ) : showcaseImage ? (
+                    <img
+                      src={showcaseImage}
+                      alt="acuraFP International Architectural Drafting"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <BlueprintPlaceholder
+                      title="About Studio Architectural Showcase"
+                      subtitle="Upload via Admin → Website Images (about_showcase)"
+                    />
+                  )}
                 </div>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#5c6d82]">
                   <span>COLOMBO DRAFTING STUDIO → GLOBAL EXPORT</span>
@@ -195,7 +203,9 @@ export default function AboutPage() {
             </div>
             <div className="inline-flex items-center gap-2 text-sm text-[#56687c]">
               <Users className="w-4 h-4 text-[#c5a052]" />
-              <span>Serving Estate Agents, Photographers, Architects & Developers</span>
+              <span>
+                Serving Estate Agents, Photographers, Architects &amp; Developers
+              </span>
             </div>
           </div>
 
