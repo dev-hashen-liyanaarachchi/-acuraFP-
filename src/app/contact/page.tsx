@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Mail,
@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import {
   COMPANY_EMAIL,
-  isEmailJSConfigured,
+  checkEmailServiceStatus,
   sendContactEmails,
 } from "@/lib/emailjs";
 import { getSupabaseClient } from "@/lib/supabase";
@@ -52,11 +52,16 @@ function ContactFormInner() {
   const [message, setMessage] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
+  const [emailActive, setEmailActive] = useState<boolean | null>(null);
   const [status, setStatus] = useState<{
     type: "idle" | "success" | "warning" | "error";
     title: string;
     detail: string;
   }>({ type: "idle", title: "", detail: "" });
+
+  useEffect(() => {
+    checkEmailServiceStatus().then((res) => setEmailActive(res.configured));
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -120,11 +125,11 @@ function ContactFormInner() {
       setStatus({
         type: savedToSupabase ? "success" : "warning",
         title: savedToSupabase
-          ? "Inquiry Saved — EmailJS Keys Pending"
-          : "Configure EmailJS to Activate Live Emails",
+          ? "Message Received by acuraFP!"
+          : "Email Service Keys Pending",
         detail: savedToSupabase
-          ? "Your message was stored in the acuraFP Admin Panel. Add your EmailJS keys in .env.local to also send live company & client thank-you emails."
-          : "Your form is wired for EmailJS dual delivery (company email + automatic thank-you email to the client). Add your EmailJS Service ID, Public Key, and Template IDs in .env.local to activate live sending.",
+          ? `Thank you, ${name.trim()}! Your inquiry has been saved directly to our studio desk and our team will respond shortly.`
+          : "Add RESEND_API_KEY and COMPANY_EMAIL in Cloudflare Worker Variables & Secrets to activate automated dual-email delivery.",
       });
       if (savedToSupabase) {
         setName("");
@@ -139,7 +144,7 @@ function ContactFormInner() {
       title: "Unable to Dispatch Email",
       detail:
         emailResult.error ||
-        "Please verify your EmailJS template configuration or email us directly.",
+        `Please try again shortly or email us directly at ${COMPANY_EMAIL}.`,
     });
   }
 
@@ -251,15 +256,12 @@ function ContactFormInner() {
                 <Sparkles className="w-4 h-4 text-[#c5a052] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-[#0b1d33]">
-                    Instant Dual-Email Confirmation via EmailJS
+                    Instant Automated Confirmation
                   </p>
                   <p className="mt-1 leading-relaxed">
-                    Every submission sends your full inquiry directly to{" "}
-                    <span className="font-mono text-[#0b1d33]">
-                      {COMPANY_EMAIL}
-                    </span>{" "}
-                    and dispatches a personalized Thank-You confirmation right
-                    to your inbox.
+                    Every submission routes your brief directly to our Colombo
+                    studio desk and sends an automated branded Thank-You
+                    confirmation straight to your inbox.
                   </p>
                 </div>
               </div>
@@ -277,20 +279,22 @@ function ContactFormInner() {
                       Tell us about your property or ongoing floor plan needs.
                     </p>
                   </div>
-                  <span
-                    className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono ${
-                      isEmailJSConfigured()
-                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                        : "bg-amber-50 text-amber-800 border border-amber-200"
-                    }`}
-                  >
+                  {emailActive !== null && (
                     <span
-                      className={`w-1.5 h-1.5 rounded-full ${
-                        isEmailJSConfigured() ? "bg-emerald-500" : "bg-amber-500"
+                      className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono ${
+                        emailActive
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                          : "bg-amber-50 text-amber-800 border border-amber-200"
                       }`}
-                    />
-                    {isEmailJSConfigured() ? "EmailJS Active" : "EmailJS Ready"}
-                  </span>
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          emailActive ? "bg-emerald-500" : "bg-amber-500"
+                        }`}
+                      />
+                      {emailActive ? "Auto-Reply Active" : "Direct Studio Desk"}
+                    </span>
+                  )}
                 </div>
 
                 {/* Status Alert */}

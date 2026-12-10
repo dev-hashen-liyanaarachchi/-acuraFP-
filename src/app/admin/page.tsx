@@ -31,9 +31,9 @@ import {
   STORAGE_BUCKET,
 } from "@/lib/supabase";
 import {
-  isAutoReplyConfigured,
-  isEmailJSConfigured,
+  checkEmailServiceStatus,
   COMPANY_EMAIL,
+  type EmailServiceStatus,
 } from "@/lib/emailjs";
 import { SITE_MEDIA_SLOTS } from "@/lib/defaultData";
 import type {
@@ -95,6 +95,10 @@ export default function AdminPage() {
     useState<Record<string, SiteMediaItem>>(buildEmptyMediaMap);
   const [inquiries, setInquiries] = useState<ContactInquiry[]>([]);
   const [dataLoading, setDataLoading] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<EmailServiceStatus>({
+    configured: false,
+    provider: "Resend + Cloudflare Worker",
+  });
 
   // Portfolio upload/edit state
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -169,6 +173,7 @@ export default function AdminPage() {
   useEffect(() => {
     if (session) {
       loadSupabaseData();
+      checkEmailServiceStatus().then(setEmailStatus);
     }
   }, [session]);
 
@@ -1334,32 +1339,32 @@ export default function AdminPage() {
             <div className="rounded-3xl bg-white border border-[#e5e1d5] p-7 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-lg text-[#0b1d33]">
-                  EmailJS Dual-Email Service
+                  Resend + Cloudflare Worker Email
                 </h3>
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-mono font-bold ${
-                    isEmailJSConfigured()
+                    emailStatus.configured
                       ? "bg-emerald-100 text-emerald-800"
                       : "bg-amber-100 text-amber-800"
                   }`}
                 >
-                  {isEmailJSConfigured() ? "ACTIVE" : "PENDING KEYS"}
+                  {emailStatus.configured ? "ACTIVE" : "PENDING SECRETS"}
                 </span>
               </div>
               <p className="text-sm text-[#56687c] leading-relaxed">
-                Dispatches client inquiries to <strong>{COMPANY_EMAIL}</strong>{" "}
-                and automatically sends a Thank-You email back to the client.
+                Sends branded HTML inquiry notifications to your company inbox
+                and dispatches an automated acuraFP Thank-You reply to every
+                client from <strong>{COMPANY_EMAIL}</strong>.
               </p>
               <div className="rounded-xl bg-[#f8f7f4] border border-[#ece8dd] p-4 text-xs font-mono space-y-1 text-[#33455b]">
+                <p>Provider: {emailStatus.provider}</p>
                 <p>
-                  Company Notification Template:{" "}
-                  {isEmailJSConfigured() ? "Configured" : "Pending"}
+                  Status:{" "}
+                  {emailStatus.configured
+                    ? "Connected & Sending Live"
+                    : "Add RESEND_API_KEY & COMPANY_EMAIL in Cloudflare Secrets"}
                 </p>
-                <p>
-                  Client Thank-You Auto-Reply:{" "}
-                  {isAutoReplyConfigured() ? "Configured" : "Pending"}
-                </p>
-                <p>Add EmailJS keys in Cloudflare Builds → Variables.</p>
+                <p>Endpoint: POST /api/contact (3,000 free emails/month)</p>
               </div>
             </div>
           </div>
