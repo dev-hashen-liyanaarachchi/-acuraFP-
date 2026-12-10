@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
-  Sparkles,
 } from "lucide-react";
 import {
   COMPANY_EMAIL,
@@ -251,20 +250,6 @@ function ContactFormInner() {
                   </div>
                 </div>
               </div>
-
-              <div className="rounded-2xl bg-[#f6f4ee] border border-[#e5e1d5] p-5 flex items-start gap-3 text-xs text-[#4b5d73]">
-                <Sparkles className="w-4 h-4 text-[#c5a052] shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-[#0b1d33]">
-                    Instant Automated Confirmation
-                  </p>
-                  <p className="mt-1 leading-relaxed">
-                    Every submission routes your brief directly to our Colombo
-                    studio desk and sends an automated branded Thank-You
-                    confirmation straight to your inbox.
-                  </p>
-                </div>
-              </div>
             </div>
 
             {/* Right Contact Form */}
@@ -279,20 +264,10 @@ function ContactFormInner() {
                       Tell us about your property or ongoing floor plan needs.
                     </p>
                   </div>
-                  {emailActive !== null && (
-                    <span
-                      className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono ${
-                        emailActive
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-amber-50 text-amber-800 border border-amber-200"
-                      }`}
-                    >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          emailActive ? "bg-emerald-500" : "bg-amber-500"
-                        }`}
-                      />
-                      {emailActive ? "Auto-Reply Active" : "Direct Studio Desk"}
+                  {emailActive && (
+                    <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      Active
                     </span>
                   )}
                 </div>

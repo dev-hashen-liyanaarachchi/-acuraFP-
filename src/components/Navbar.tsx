@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight, Shield } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 
 const NAV_LINKS = [
@@ -49,14 +49,6 @@ export function Navbar() {
             <span className="text-[#c5a052] font-medium">
               30+ Years Experience · 24-Hour Precision Turnaround
             </span>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1 text-white/60 hover:text-[#c5a052] transition-colors"
-              title="Admin Portal"
-            >
-              <Shield className="w-3 h-3" />
-              <span>Admin</span>
-            </Link>
           </div>
         </div>
       </div>
@@ -144,13 +136,6 @@ export function Navbar() {
             >
               <span>Request a Floor Plan</span>
               <ArrowUpRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/admin"
-              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-[#e5e2da] text-sm text-[#5c6d82]"
-            >
-              <Shield className="w-4 h-4" />
-              <span>Admin Portal</span>
             </Link>
           </div>
         </div>

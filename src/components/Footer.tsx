@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, Globe2, ArrowUpRight, Shield } from "lucide-react";
+import { Mail, MapPin, Globe2, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { COMPANY_EMAIL } from "@/lib/emailjs";
 
@@ -122,13 +122,6 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-5">
             <span>Precision Real Estate Drafting</span>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 text-[#9eb0c4] hover:text-[#c5a052] transition-colors"
-            >
-              <Shield className="w-3.5 h-3.5" />
-              <span>Admin Panel</span>
-            </Link>
           </div>
         </div>
       </div>
