@@ -6,6 +6,7 @@ import { Eye, Globe2, Layers, ArrowUpRight, Sparkles } from "lucide-react";
 import { fetchFloorPlans } from "@/lib/dataService";
 import type { FloorPlanItem } from "@/lib/types";
 import { FloorPlanLightbox } from "@/components/FloorPlanLightbox";
+import { Pagination } from "@/components/Pagination";
 
 const CATEGORIES = [
   "All",
@@ -31,6 +32,8 @@ export default function PortfolioPage() {
   const [country, setCountry] = useState("All Markets");
   const [selectedPlan, setSelectedPlan] = useState<FloorPlanItem | null>(null);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const PAGE_SIZE = 9;
 
   useEffect(() => {
     fetchFloorPlans()
@@ -44,6 +47,13 @@ export default function PortfolioPage() {
       country === "All Markets" || item.country === country;
     return matchCat && matchCountry;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginated = filtered.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE
+  );
 
   return (
     <div className="bg-[#fcfbf9] min-h-screen">
@@ -85,7 +95,10 @@ export default function PortfolioPage() {
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => setCategory(cat)}
+                    onClick={() => {
+                      setCategory(cat);
+                      setCurrentPage(1);
+                    }}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                       category === cat
                         ? "bg-[#0b1d33] text-white"
@@ -108,7 +121,10 @@ export default function PortfolioPage() {
                   <button
                     key={c}
                     type="button"
-                    onClick={() => setCountry(c)}
+                    onClick={() => {
+                      setCountry(c);
+                      setCurrentPage(1);
+                    }}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                       country === c
                         ? "bg-[#c5a052] text-[#0b1d33]"
@@ -158,8 +174,9 @@ export default function PortfolioPage() {
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {filtered.map((plan) => (
+            <div className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                {paginated.map((plan) => (
                 <article
                   key={plan.id}
                   onClick={() => setSelectedPlan(plan)}
@@ -206,6 +223,18 @@ export default function PortfolioPage() {
                   </div>
                 </article>
               ))}
+              </div>
+
+              <Pagination
+                currentPage={safePage}
+                totalItems={filtered.length}
+                pageSize={PAGE_SIZE}
+                onPageChange={(p) => {
+                  setCurrentPage(p);
+                  window.scrollTo({ top: 320, behavior: "smooth" });
+                }}
+                itemLabel="floor plans"
+              />
             </div>
           )}
 

@@ -24,6 +24,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { Pagination } from "@/components/Pagination";
 import {
   getSupabaseClient,
   isSupabaseConfigured,
@@ -112,6 +113,29 @@ export default function AdminPage() {
   const [savingPlan, setSavingPlan] = useState(false);
   const [uploadingMediaKey, setUploadingMediaKey] = useState<string | null>(
     null
+  );
+
+  // Pagination state
+  const PLANS_PER_PAGE = 5;
+  const INQUIRIES_PER_PAGE = 6;
+  const [plansPage, setPlansPage] = useState(1);
+  const [inquiriesPage, setInquiriesPage] = useState(1);
+
+  const totalPlansPages = Math.max(1, Math.ceil(plans.length / PLANS_PER_PAGE));
+  const safePlansPage = Math.min(plansPage, totalPlansPages);
+  const paginatedPlans = plans.slice(
+    (safePlansPage - 1) * PLANS_PER_PAGE,
+    safePlansPage * PLANS_PER_PAGE
+  );
+
+  const totalInquiriesPages = Math.max(
+    1,
+    Math.ceil(inquiries.length / INQUIRIES_PER_PAGE)
+  );
+  const safeInquiriesPage = Math.min(inquiriesPage, totalInquiriesPages);
+  const paginatedInquiries = inquiries.slice(
+    (safeInquiriesPage - 1) * INQUIRIES_PER_PAGE,
+    safeInquiriesPage * INQUIRIES_PER_PAGE
   );
 
   function showToast(type: "success" | "error", text: string) {
@@ -660,7 +684,7 @@ export default function AdminPage() {
           <div className="flex items-center gap-4">
             <BrandLogo variant="dark" />
             <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-mono">
-              LIVE SUPABASE · NO CACHE
+              LIVE SUPABASE
             </span>
           </div>
 
@@ -981,7 +1005,7 @@ export default function AdminPage() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {plans.map((plan) => (
+                  {paginatedPlans.map((plan) => (
                     <div
                       key={plan.id}
                       className="rounded-2xl bg-white border border-[#e5e1d5] p-4 flex flex-col sm:flex-row gap-4 shadow-xs"
@@ -1057,6 +1081,17 @@ export default function AdminPage() {
                       </div>
                     </div>
                   ))}
+
+                  <Pagination
+                    currentPage={safePlansPage}
+                    totalItems={plans.length}
+                    pageSize={PLANS_PER_PAGE}
+                    onPageChange={(p) => {
+                      setPlansPage(p);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    itemLabel="floor plans"
+                  />
                 </div>
               )}
             </div>
@@ -1177,7 +1212,7 @@ export default function AdminPage() {
               </div>
             ) : (
               <div className="space-y-4">
-                {inquiries.map((inq) => (
+                {paginatedInquiries.map((inq) => (
                   <div
                     key={inq.id}
                     className="rounded-2xl bg-white border border-[#e5e1d5] p-6 shadow-xs space-y-3"
@@ -1247,6 +1282,17 @@ export default function AdminPage() {
                     </p>
                   </div>
                 ))}
+
+                <Pagination
+                  currentPage={safeInquiriesPage}
+                  totalItems={inquiries.length}
+                  pageSize={INQUIRIES_PER_PAGE}
+                  onPageChange={(p) => {
+                    setInquiriesPage(p);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  itemLabel="inquiries"
+                />
               </div>
             )}
           </div>
