@@ -111,7 +111,7 @@ function ContactFormInner() {
         type: "success",
         title: "Message Sent Successfully!",
         detail: emailResult.autoReplySent
-          ? `Thank you, ${name.trim()}! Your inquiry has been delivered to acuraFP and a confirmation thank-you email has been sent to ${email.trim()}.`
+          ? `Thank you, ${name.trim()}! Your inquiry has been delivered to acuraFP and a confirmation email has been sent to ${email.trim()}.`
           : `Thank you, ${name.trim()}! Your inquiry has been delivered to our Colombo studio. We will respond shortly.`,
       });
       setName("");
