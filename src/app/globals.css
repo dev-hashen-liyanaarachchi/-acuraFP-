@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy-950: #06111f;
+  --color-navy-900: #0b1d33;
+  --color-navy-800: #122a47;
+  --color-navy-700: #1b3a5f;
+  --color-gold-600: #a6823a;
+  --color-gold-500: #c5a052;
+  --color-gold-400: #d6b66f;
+  --color-gold-300: #e7d19d;
+  --color-gold-100: #f6eedb;
+  --color-paper-50: #fcfbf9;
+  --color-paper-100: #f8f7f4;
+  --color-paper-200: #efede6;
+  --color-ink-900: #0b1d33;
+  --color-ink-700: #33455b;
+  --color-ink-500: #5c6d82;
+  --color-ink-400: #8795a6;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fcfbf9;
+  color: #0b1d33;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Architectural Drafting Paper Grid */
+.bg-drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 29, 51, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 29, 51, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Deep Navy Blueprint Grid */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(197, 160, 82, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 160, 82, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Subtle gold metallic gradient text (safe padding prevents glyph clipping) */
+.text-gold-gradient {
+  display: inline-block;
+  background: linear-gradient(135deg, #b89143 0%, #dfc078 50%, #b58c3c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.14em 0.06em 0.02em;
+  margin-right: -0.14em;
+}
+
+/* Crisp metallic gold italic accents (never clips across wrapped lines) */
+.text-gold-italic {
+  color: #b88f3b;
+}
+
+.text-gold-italic-dark {
+  color: #dfc078;
+}
+
+/* Architectural corner crosshairs */
+.cad-frame {
+  position: relative;
+}
+
+.cad-frame::before,
+.cad-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(197, 160, 82, 0.7);
+}
+
+.cad-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.cad-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Selection styling */
+::selection {
+  background-color: #c5a052;
+  color: #0b1d33;
+}
