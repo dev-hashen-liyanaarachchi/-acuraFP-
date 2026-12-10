@@ -13,10 +13,11 @@ export function Footer() {
           <div className="lg:col-span-5 space-y-5">
             <BrandLogo variant="dark" showTagline />
             <p className="text-sm text-[#b2c1d4] leading-relaxed max-w-md">
-              A Colombo-based real estate floor plan studio in Sri Lanka
-              transforming property spaces into clear, accurate, and visually
-              compelling floor plans for clients across the United Kingdom,
-              Australia, Canada, Spain, and beyond.
+              Backed by 30+ years of architectural and real estate drafting
+              experience, acuraFP is a Colombo-based floor plan studio in Sri
+              Lanka transforming property spaces into clear, accurate, and
+              visually compelling floor plans for clients across the United
+              Kingdom, Australia, Canada, Spain, and beyond.
             </p>
             <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/5 border border-[#c5a052]/30 text-xs font-mono text-[#e5c984]">
               <Globe2 className="w-3.5 h-3.5 text-[#c5a052]" />

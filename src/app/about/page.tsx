@@ -37,7 +37,7 @@ export default function AboutPage() {
           <div className="max-w-3xl space-y-5">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#c5a052]/15 border border-[#c5a052]/40 text-[#e7ca84] text-xs font-mono uppercase tracking-[0.18em]">
               <Compass className="w-3.5 h-3.5" />
-              About acuraFP · Colombo, Sri Lanka
+              30+ Years Experience · Colombo, Sri Lanka
             </span>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
               Every Space Tells a{" "}
@@ -121,7 +121,7 @@ export default function AboutPage() {
                   )}
                 </div>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#5c6d82]">
-                  <span>COLOMBO DRAFTING STUDIO → GLOBAL EXPORT</span>
+                  <span>30+ YEARS ARCHITECTURAL EXPERIENCE</span>
                   <span className="text-[#a6823a] font-semibold">
                     ISO-LEVEL QC PROCESS
                   </span>
@@ -163,8 +163,8 @@ export default function AboutPage() {
               },
               {
                 icon: Award,
-                title: "Bespoke Agency Styling",
-                desc: "We match your brand colors, fonts, compass styles, and legal disclaimers seamlessly for white-label presentation.",
+                title: "30+ Years of Expertise",
+                desc: "Over three decades of architectural drafting mastery and bespoke agency styling matched seamlessly to your brand.",
               },
             ].map((item) => {
               const Icon = item.icon;

@@ -139,7 +139,15 @@ export default function HomePage() {
               </div>
 
               {/* Architectural Trust Indicators */}
-              <div className="pt-5 border-t border-[#e5e2da] grid grid-cols-3 gap-4 max-w-lg">
+              <div className="pt-5 border-t border-[#e5e2da] grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-xl">
+                <div>
+                  <p className="text-2xl font-bold text-[#0b1d33] font-mono">
+                    30<span className="text-[#c5a052]">+</span>
+                  </p>
+                  <p className="text-xs text-[#5c6d82] mt-0.5">
+                    Years Experience
+                  </p>
+                </div>
                 <div>
                   <p className="text-2xl font-bold text-[#0b1d33] font-mono">
                     24<span className="text-[#c5a052]">h</span>
@@ -342,7 +350,7 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl bg-white p-8 sm:p-10 border border-[#e5e1d5] shadow-[0_18px_50px_rgba(11,29,51,0.07)] text-center">
                 <div className="absolute top-4 left-4 text-[10px] font-mono uppercase tracking-[0.2em] text-[#8795a6]">
-                  EST. COLOMBO · LK
+                  30+ YRS EXPERIENCE
                 </div>
                 <div className="absolute top-4 right-4 text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a052]">
                   ACURAFP.COM
@@ -353,6 +361,9 @@ export default function HomePage() {
                     alt="acuraFP Floor Plans Logo"
                     className="w-56 sm:w-64 h-auto object-contain rounded-xl"
                   />
+                </div>
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-[#0b1d33] text-[#e7ca84] text-xs font-mono font-semibold">
+                  <span>30+ YEARS OF DRAFTING EXCELLENCE</span>
                 </div>
                 <div className="pt-5 border-t border-[#efede6] space-y-2">
                   <p className="text-sm font-semibold text-[#0b1d33]">

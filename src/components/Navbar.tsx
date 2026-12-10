@@ -47,7 +47,7 @@ export function Navbar() {
           </div>
           <div className="flex items-center gap-4">
             <span className="text-[#c5a052] font-medium">
-              24-Hour Precision Turnaround
+              30+ Years Experience · 24-Hour Precision Turnaround
             </span>
             <Link
               href="/admin"
