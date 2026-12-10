@@ -357,9 +357,9 @@ export default function HomePage() {
                 </div>
                 <div className="py-6 flex justify-center">
                   <img
-                    src="/logo.jpg"
+                    src="/logo-tight.png"
                     alt="acuraFP Floor Plans Logo"
-                    className="w-56 sm:w-64 h-auto object-contain rounded-xl"
+                    className="w-44 sm:w-52 h-auto object-contain"
                   />
                 </div>
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-[#0b1d33] text-[#e7ca84] text-xs font-mono font-semibold">
