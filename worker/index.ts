@@ -57,13 +57,22 @@ function buildAdminNotificationHtml(params: {
       <td align="center">
         <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #e5e1d5;">
           <tr>
-            <td style="background:#0b1d33;padding:28px 32px;border-bottom:3px solid #c5a052;">
-              <div style="font-size:24px;font-weight:800;letter-spacing:-0.02em;color:#ffffff;">
-                acura<span style="color:#c5a052;">FP</span>
-              </div>
-              <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#d6b66f;margin-top:6px;">
-                New Client Inquiry · acurafp.com
-              </div>
+            <td style="background:#0b1d33;padding:24px 32px;border-bottom:3px solid #c5a052;">
+              <table role="presentation" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="padding-right:16px;vertical-align:middle;">
+                    <img src="https://acurafp.com/logo.jpg" alt="acuraFP Logo" width="64" height="64" style="display:block;width:64px;height:64px;object-fit:contain;background:#ffffff;border-radius:12px;padding:4px;border:1px solid rgba(197,160,82,0.5);" />
+                  </td>
+                  <td style="vertical-align:middle;">
+                    <div style="font-size:24px;font-weight:800;letter-spacing:-0.02em;color:#ffffff;line-height:1.1;">
+                      acura<span style="color:#c5a052;">FP</span>
+                    </div>
+                    <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#d6b66f;margin-top:6px;">
+                      New Client Inquiry · acurafp.com
+                    </div>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
           <tr>
@@ -143,11 +152,15 @@ function buildClientThankYouHtml(params: {
       <td align="center">
         <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #e5e1d5;">
           <tr>
-            <td style="background:#0b1d33;padding:32px;border-bottom:3px solid #c5a052;text-align:center;">
-              <div style="font-size:28px;font-weight:800;letter-spacing:-0.02em;color:#ffffff;">
-                acura<span style="color:#c5a052;">FP</span>
-              </div>
-              <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#d6b66f;margin-top:8px;">
+            <td style="background:#0b1d33;padding:30px 32px;border-bottom:3px solid #c5a052;text-align:center;">
+              <table role="presentation" cellspacing="0" cellpadding="0" align="center" style="margin:0 auto 14px auto;">
+                <tr>
+                  <td style="background:#ffffff;border-radius:16px;padding:10px 14px;border:2px solid #c5a052;">
+                    <img src="https://acurafp.com/logo.jpg" alt="acuraFP Floor Plans" width="110" style="display:block;width:110px;height:auto;border:0;" />
+                  </td>
+                </tr>
+              </table>
+              <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#d6b66f;">
                 Every Space Tells a Story. We Draw It.
               </div>
             </td>
