@@ -44,6 +44,13 @@ export const metadata: Metadata = {
     "Spain property floor plans",
     "architectural drafting",
   ],
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+    ],
+    shortcut: "/icon.png",
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({

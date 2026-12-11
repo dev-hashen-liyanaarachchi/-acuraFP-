@@ -159,7 +159,7 @@ export default function AboutPage() {
               {
                 icon: Clock,
                 title: "Time-Zone Advantage",
-                desc: "Submit your sketches at close of business in London, Sydney, Toronto, or Madrid—wake up to finished floor plans.",
+                desc: "Submit your sketches at close of business in London, Sydney, Toronto, or Madrid, and wake up to finished floor plans.",
               },
               {
                 icon: Award,

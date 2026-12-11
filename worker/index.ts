@@ -113,7 +113,7 @@ function buildAdminNotificationHtml(params: {
               </div>
 
               <div style="margin-top:24px;">
-                <a href="mailto:${safeEmail}?subject=${encodeURIComponent("Re: Your Floor Plan Inquiry — acuraFP")}" style="display:inline-block;background:#0b1d33;color:#ffffff;font-size:13px;font-weight:700;padding:12px 24px;border-radius:999px;text-decoration:none;">
+                <a href="mailto:${safeEmail}?subject=${encodeURIComponent("Re: Your Floor Plan Inquiry | acuraFP")}" style="display:inline-block;background:#0b1d33;color:#ffffff;font-size:13px;font-weight:700;padding:12px 24px;border-radius:999px;text-decoration:none;">
                   Reply Directly to ${safeName}
                 </a>
               </div>
@@ -170,7 +170,7 @@ function buildClientThankYouHtml(params: {
                 Thank You for Contacting acuraFP, ${safeName}!
               </h1>
               <p style="margin:0 0 16px 0;font-size:15px;line-height:1.68;color:#42556b;">
-                We have received your inquiry regarding <strong style="color:#0b1d33;">${safeService}</strong> (${safeCountry}). A member of our Colombo drafting studio—backed by <strong style="color:#0b1d33;">30+ years of architectural drafting experience</strong>—will review your brief and respond promptly.
+                We have received your inquiry regarding <strong style="color:#0b1d33;">${safeService}</strong> (${safeCountry}). A member of our Colombo drafting studio, backed by <strong style="color:#0b1d33;">30+ years of architectural drafting experience</strong>, will review your brief and respond promptly.
               </p>
 
               <div style="background:#fcfbf9;border:1px solid #ece8dd;border-radius:12px;padding:18px 20px;margin:22px 0;">
@@ -183,7 +183,7 @@ function buildClientThankYouHtml(params: {
               </div>
 
               <p style="margin:0 0 22px 0;font-size:14px;line-height:1.65;color:#42556b;">
-                Need to attach hand sketches, Matterport links, or agency brand guidelines right away? Simply reply directly to this email or write to <a href="mailto:${safeReply}" style="color:#a6823a;font-weight:600;text-decoration:none;">${safeReply}</a>.
+                Need to attach hand sketches, Matterport links, or agency brand guidelines right away? Please email them directly to <a href="mailto:${safeReply}" style="color:#a6823a;font-weight:600;text-decoration:none;">${safeReply}</a>. Please note that this confirmation was sent from an automated no-reply address.
               </p>
 
               <div style="text-align:center;margin-top:26px;">

@@ -875,7 +875,7 @@ export default function AdminPage() {
                     required
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="e.g., Chelsea Townhouse — 2D RICS Plan"
+                    placeholder="e.g., Chelsea Townhouse | 2D RICS Plan"
                     className="w-full rounded-xl border border-[#dcd6c8] bg-[#fcfbf9] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#c5a052]"
                   />
                 </div>
@@ -1266,7 +1266,7 @@ export default function AdminPage() {
                         </select>
                         <a
                           href={`mailto:${inq.email}?subject=${encodeURIComponent(
-                            `Re: Your Floor Plan Inquiry — acuraFP`
+                            `Re: Your Floor Plan Inquiry | acuraFP`
                           )}`}
                           className="px-3 py-1.5 rounded-lg bg-[#0b1d33] text-white text-xs font-semibold hover:bg-[#143052]"
                         >

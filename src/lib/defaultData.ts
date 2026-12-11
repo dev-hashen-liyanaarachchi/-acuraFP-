@@ -8,37 +8,37 @@ import type { SiteMediaItem } from "./types";
 export const SITE_MEDIA_SLOTS: SiteMediaItem[] = [
   {
     key: "hero_2d",
-    label: "Hero Showcase — 2D Architectural Plan",
+    label: "Hero Showcase: 2D Architectural Plan",
     image_url: "",
   },
   {
     key: "hero_3d",
-    label: "Hero Showcase — 3D Isometric Plan",
+    label: "Hero Showcase: 3D Isometric Plan",
     image_url: "",
   },
   {
     key: "about_showcase",
-    label: "About Page — Architectural Showcase",
+    label: "About Page: Architectural Showcase",
     image_url: "",
   },
   {
     key: "service_2d",
-    label: "Service Image — 2D Floor Plans",
+    label: "Service Image: 2D Floor Plans",
     image_url: "",
   },
   {
     key: "service_3d",
-    label: "Service Image — 3D Isometric Floor Plans",
+    label: "Service Image: 3D Isometric Floor Plans",
     image_url: "",
   },
   {
     key: "service_site",
-    label: "Service Image — Site & Master Plans",
+    label: "Service Image: Site & Master Plans",
     image_url: "",
   },
   {
     key: "service_commercial",
-    label: "Service Image — Commercial & Blueprints",
+    label: "Service Image: Commercial & Blueprints",
     image_url: "",
   },
 ];
@@ -74,7 +74,7 @@ export const INTERNATIONAL_MARKETS = [
     standard: "EU Architectural Metric",
     units: "Metric (m²) & Terraces",
     detail:
-      "Tailored for Idealista and luxury Mediterranean estates—highlighting terraces, pools, courtyards, and bilingual labels.",
+      "Tailored for Idealista and luxury Mediterranean estates, highlighting terraces, pools, courtyards, and bilingual labels.",
   },
   {
     code: "LK",
@@ -111,7 +111,7 @@ export const SERVICES_CATALOG = [
     mediaKey: "service_3d",
     turnaround: "24–48 Hours",
     description:
-      "Elevated 3D cutaway floor plans with realistic textures, curated contemporary furniture, flooring finishes, and natural lighting—helping buyers emotionally connect with properties online.",
+      "Elevated 3D cutaway floor plans with realistic textures, curated contemporary furniture, flooring finishes, and natural lighting, helping buyers emotionally connect with properties online.",
     deliverables: [
       "Top-down 3D or angled isometric viewpoints",
       "Custom flooring, cabinetry & landscape finishes",
@@ -143,7 +143,7 @@ export const SERVICES_CATALOG = [
     mediaKey: "service_commercial",
     turnaround: "24–48 Hours",
     description:
-      "Accurate, scalable floor plans for office towers, retail units, hospitality venues, and multi-unit residential developments—designed to strengthen leasing decks and investor brochures.",
+      "Accurate, scalable floor plans for office towers, retail units, hospitality venues, and multi-unit residential developments, designed to strengthen leasing decks and investor brochures.",
     deliverables: [
       "Multi-floor & tenancy split configurations",
       "BOMA / RICS / PCA area schedule alignment",
@@ -159,7 +159,7 @@ export const SERVICES_CATALOG = [
     mediaKey: "service_2d",
     turnaround: "12–24 Hours",
     description:
-      "Send us hand-drawn site sketches, Matterport tours, CubiCasa exports, iGuide scans, or aged architectural PDFs—our Colombo drafting specialists redraw them into sharp, cohesive marketing floor plans.",
+      "Send us hand-drawn site sketches, Matterport tours, CubiCasa exports, iGuide scans, or aged architectural PDFs. Our Colombo drafting specialists redraw them into sharp, cohesive marketing floor plans.",
     deliverables: [
       "Works with Matterport, iGuide, CubiCasa & hand sketches",
       "Strict two-stage quality assurance verification",

@@ -306,8 +306,9 @@ export default function HomePage() {
             </div>
             <p className="text-sm text-[#aec0d4] max-w-md">
               Most of our partners operate in the UK, Australia, Canada, and
-              Spain—so our drafters follow every region&apos;s exact measurement
-              units, room terminology, and agency presentation rules.
+              Spain, so our drafters follow every region&apos;s exact
+              measurement units, room terminology, and agency presentation
+              rules.
             </p>
           </div>
 

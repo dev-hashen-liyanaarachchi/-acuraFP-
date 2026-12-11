@@ -29,7 +29,7 @@ export function BrandLogo({
       >
         <img
           src="/logo.jpg"
-          alt="acuraFP — Every Space Tells a Story. We Draw It."
+          alt="acuraFP | Every Space Tells a Story. We Draw It."
           className="h-28 w-auto object-contain"
         />
       </div>

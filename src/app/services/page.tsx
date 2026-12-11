@@ -43,8 +43,8 @@ export default function ServicesPage() {
               </span>
             </h1>
             <p className="text-base sm:text-lg text-[#bfd0e3] leading-relaxed">
-              From crisp 2D RICS/MLS marketing plans to photorealistic 3D
-              isometric cutaways, site plans, and commercial leasing layouts—we
+              From crisp 2D RICS and MLS marketing plans to photorealistic 3D
+              isometric cutaways, site plans, and commercial leasing layouts, we
               deliver publication-grade floor plans tailored to UK, Australian,
               Canadian, Spanish, and Sri Lankan property markets.
             </p>
@@ -161,10 +161,10 @@ export default function ServicesPage() {
                 Photographers
               </h3>
               <p className="text-sm text-[#56687c] leading-relaxed">
-                Send us a sample of your current agency branding once—we build a
-                dedicated acuraFP drafting template with your exact palette,
-                typography, logo placement, and regional disclaimers so every
-                future listing looks effortlessly consistent.
+                Send us a sample of your current agency branding once and we
+                will build a dedicated acuraFP drafting template with your exact
+                palette, typography, logo placement, and regional disclaimers so
+                every future listing looks effortlessly consistent.
               </p>
             </div>
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">

@@ -166,7 +166,7 @@ function ContactFormInner() {
             <p className="text-base sm:text-lg text-[#bfd0e3] leading-relaxed">
               Have a residential property, commercial development, or ongoing
               agency floor plan workflow in the UK, Australia, Canada, Spain, or
-              Sri Lanka? Send us a message—our team will respond promptly.
+              Sri Lanka? Send us a message and our team will respond promptly.
             </p>
           </div>
         </div>

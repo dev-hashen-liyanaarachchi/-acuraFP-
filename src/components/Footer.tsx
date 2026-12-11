@@ -92,7 +92,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-[#c1cedd]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#c5a052] shrink-0 mt-0.5" />
-                <span>Colombo, Sri Lanka — Serving International Real Estate Markets</span>
+                <span>Colombo, Sri Lanka | Serving International Real Estate Markets</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#c5a052] shrink-0" />
