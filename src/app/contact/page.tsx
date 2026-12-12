@@ -227,48 +227,53 @@ function ContactFormInner() {
                     <div className="w-10 h-10 rounded-xl bg-white/8 border border-[#c5a052]/30 flex items-center justify-center shrink-0">
                       <Phone className="w-4 h-4 text-[#c5a052]" />
                     </div>
-                    <div className="space-y-2.5">
+                    <div className="min-w-0 flex-1">
                       <p className="font-semibold text-white">
                         Phone &amp; WhatsApp
                       </p>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <a
-                          href="tel:+94716226472"
-                          className="text-[#e7ca84] font-mono hover:underline"
-                        >
-                          +94 71 622 6472
-                        </a>
-                        <a
-                          href="tel:+94716226472"
-                          title="Call +94 71 622 6472"
-                          className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/10 hover:bg-[#c5a052] text-[#e7ca84] hover:text-[#0b1d33] transition-colors"
-                        >
-                          <Phone className="w-3.5 h-3.5" />
-                        </a>
-                        <a
-                          href="https://wa.me/94716226472"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title="WhatsApp +94 71 622 6472"
-                          className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-white transition-colors"
-                        >
-                          <WhatsAppIcon className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <a
-                          href="tel:+94112970301"
-                          className="text-[#d7e2ef] font-mono hover:text-[#e7ca84] transition-colors"
-                        >
-                          +94 11 297 0301
-                        </a>
-                        <a
-                          href="tel:+94112970301"
-                          title="Call +94 11 297 0301"
-                          className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/10 hover:bg-[#c5a052] text-[#e7ca84] hover:text-[#0b1d33] transition-colors"
-                        >
-                          <Phone className="w-3.5 h-3.5" />
-                        </a>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.06] border border-[#c5a052]/30 hover:border-[#c5a052]/65 transition-colors whitespace-nowrap">
+                          <a
+                            href="tel:+94716226472"
+                            className="text-[13px] font-medium text-[#f2dba0] hover:text-white transition-colors"
+                          >
+                            +94 71 622 6472
+                          </a>
+                          <span className="w-px h-3.5 bg-white/15" />
+                          <a
+                            href="tel:+94716226472"
+                            title="Call +94 71 622 6472"
+                            className="text-[#e7ca84] hover:text-white transition-colors"
+                          >
+                            <Phone className="w-3.5 h-3.5" />
+                          </a>
+                          <a
+                            href="https://wa.me/94716226472"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="WhatsApp +94 71 622 6472"
+                            className="text-[#25D366] hover:text-[#4be383] transition-colors"
+                          >
+                            <WhatsAppIcon className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+
+                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.06] border border-white/15 hover:border-[#c5a052]/55 transition-colors whitespace-nowrap">
+                          <a
+                            href="tel:+94112970301"
+                            className="text-[13px] font-medium text-[#dce6f2] hover:text-[#f2dba0] transition-colors"
+                          >
+                            +94 11 297 0301
+                          </a>
+                          <span className="w-px h-3.5 bg-white/15" />
+                          <a
+                            href="tel:+94112970301"
+                            title="Call +94 11 297 0301"
+                            className="text-[#e7ca84] hover:text-white transition-colors"
+                          >
+                            <Phone className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>
