@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, Globe2, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Globe2, Phone, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { COMPANY_EMAIL } from "@/lib/emailjs";
 
 export function Footer() {
@@ -102,6 +103,47 @@ export function Footer() {
                 >
                   {COMPANY_EMAIL}
                 </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#c5a052] shrink-0" />
+                <div className="flex items-center gap-2 flex-wrap">
+                  <a
+                    href="tel:+94716226472"
+                    className="font-mono hover:text-[#e5c984] transition-colors"
+                  >
+                    +94 71 622 6472
+                  </a>
+                  <a
+                    href="tel:+94716226472"
+                    title="Call +94 71 622 6472"
+                    className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/10 hover:bg-[#c5a052] text-[#e7ca84] hover:text-[#0b1d33] transition-colors"
+                  >
+                    <Phone className="w-3 h-3" />
+                  </a>
+                  <a
+                    href="https://wa.me/94716226472"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="WhatsApp +94 71 622 6472"
+                    className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-white transition-colors"
+                  >
+                    <WhatsAppIcon className="w-3 h-3" />
+                  </a>
+                </div>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#c5a052] shrink-0" />
+                <div className="flex items-center gap-2 flex-wrap">
+                  <a
+                    href="tel:+942970301"
+                    className="font-mono hover:text-[#e5c984] transition-colors"
+                  >
+                    +94 2970301
+                  </a>
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/8 text-[#9cb0c7]">
+                    Call Only
+                  </span>
+                </div>
               </li>
             </ul>
             <Link

@@ -7,11 +7,13 @@ import {
   MapPin,
   Clock,
   Globe2,
+  Phone,
   Send,
   CheckCircle2,
   AlertCircle,
   Loader2,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import {
   COMPANY_EMAIL,
   checkEmailServiceStatus,
@@ -218,6 +220,59 @@ function ContactFormInner() {
                       >
                         {COMPANY_EMAIL}
                       </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-white/8 border border-[#c5a052]/30 flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4 text-[#c5a052]" />
+                    </div>
+                    <div className="space-y-2.5">
+                      <p className="font-semibold text-white">
+                        Phone &amp; WhatsApp
+                      </p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <a
+                          href="tel:+94716226472"
+                          className="text-[#e7ca84] font-mono hover:underline"
+                        >
+                          +94 71 622 6472
+                        </a>
+                        <a
+                          href="tel:+94716226472"
+                          title="Call +94 71 622 6472"
+                          className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/10 hover:bg-[#c5a052] text-[#e7ca84] hover:text-[#0b1d33] transition-colors"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                        </a>
+                        <a
+                          href="https://wa.me/94716226472"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="WhatsApp +94 71 622 6472"
+                          className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-white transition-colors"
+                        >
+                          <WhatsAppIcon className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <a
+                          href="tel:+942970301"
+                          className="text-[#d7e2ef] font-mono hover:text-[#e7ca84] transition-colors"
+                        >
+                          +94 2970301
+                        </a>
+                        <a
+                          href="tel:+942970301"
+                          title="Call +94 2970301"
+                          className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/10 hover:bg-[#c5a052] text-[#e7ca84] hover:text-[#0b1d33] transition-colors"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                        </a>
+                        <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/8 text-[#9cb0c7]">
+                          Call Only
+                        </span>
+                      </div>
                     </div>
                   </div>
 

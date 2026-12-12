@@ -197,6 +197,11 @@ function buildClientThankYouHtml(params: {
             <td style="background:#0b1d33;padding:22px 32px;text-align:center;color:#b2c1d4;font-size:12px;line-height:1.6;">
               <div style="color:#e7ca84;font-weight:700;margin-bottom:4px;">Your Space. Our Expertise. Perfectly Presented.</div>
               <div>acuraFP Floor Plans · Colombo, Sri Lanka · Serving UK, Australia, Canada, Spain &amp; Worldwide</div>
+              <div style="margin-top:6px;">
+                Call / WhatsApp: <a href="tel:+94716226472" style="color:#e7ca84;text-decoration:none;">+94 71 622 6472</a>
+                &nbsp;·&nbsp;
+                Call: <a href="tel:+942970301" style="color:#e7ca84;text-decoration:none;">+94 2970301</a>
+              </div>
               <div style="margin-top:6px;"><a href="https://acurafp.com" style="color:#c5a052;text-decoration:none;">https://acurafp.com</a></div>
             </td>
           </tr>
