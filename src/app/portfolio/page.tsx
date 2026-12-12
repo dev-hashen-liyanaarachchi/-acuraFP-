@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import { Eye, Globe2, Layers, ArrowUpRight, Sparkles } from "lucide-react";
 import { fetchFloorPlans } from "@/lib/dataService";
 import type { FloorPlanItem } from "@/lib/types";
@@ -240,13 +239,13 @@ export default function PortfolioPage() {
 
           {/* Bottom CTA */}
           <div className="mt-16 text-center">
-            <Link
-              href="/contact"
+            <a
+              href="/contact/"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0b1d33] text-white text-sm font-bold hover:bg-[#143052] transition-colors"
             >
               <span>Want a Custom Floor Plan Like These?</span>
               <ArrowUpRight className="w-4 h-4 text-[#c5a052]" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
 import {
   X,
   ZoomIn,
@@ -134,14 +133,14 @@ export function FloorPlanLightbox({ plan, onClose }: FloorPlanLightboxProps) {
           </div>
 
           <div className="pt-6 mt-6 border-t border-white/10">
-            <Link
-              href={`/contact?service=${encodeURIComponent(plan.category)}&country=${encodeURIComponent(plan.country)}`}
+            <a
+              href={`/contact/?service=${encodeURIComponent(plan.category)}&country=${encodeURIComponent(plan.country)}`}
               onClick={onClose}
               className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#c5a052] text-[#0b1d33] text-sm font-bold hover:bg-[#dab86c] transition-colors"
             >
               <span>Request Similar Floor Plan</span>
               <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            </a>
           </div>
         </div>
       </div>

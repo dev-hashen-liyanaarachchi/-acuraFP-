@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -122,20 +121,20 @@ export default function HomePage() {
 
               {/* CTA Row */}
               <div className="flex flex-wrap items-center gap-4 pt-1">
-                <Link
-                  href="/contact"
+                <a
+                  href="/contact/"
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0b1d33] text-white text-sm font-semibold hover:bg-[#143052] transition-all shadow-lg shadow-[#0b1d33]/15 hover:-translate-y-0.5"
                 >
                   <span>Request a Floor Plan</span>
                   <ArrowUpRight className="w-4 h-4 text-[#c5a052]" />
-                </Link>
-                <Link
-                  href="/portfolio"
+                </a>
+                <a
+                  href="/portfolio/"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white border border-[#d8d2c3] text-[#0b1d33] text-sm font-semibold hover:border-[#c5a052] hover:bg-[#faf7ef] transition-all"
                 >
                   <span>Explore Portfolio</span>
                   <ArrowRight className="w-4 h-4 text-[#c5a052]" />
-                </Link>
+                </a>
               </div>
 
               {/* Architectural Trust Indicators */}
@@ -275,13 +274,13 @@ export default function HomePage() {
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#c5a052]" />
                     Dual Imperial &amp; Metric Compliance
                   </span>
-                  <Link
-                    href="/services"
+                  <a
+                    href="/services/"
                     className="font-semibold text-[#0b1d33] hover:text-[#a6823a] inline-flex items-center gap-1"
                   >
                     <span>All Formats</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </motion.div>
@@ -422,13 +421,13 @@ export default function HomePage() {
               </div>
 
               <div className="pt-2">
-                <Link
-                  href="/about"
+                <a
+                  href="/about/"
                   className="inline-flex items-center gap-2 text-sm font-bold text-[#0b1d33] hover:text-[#a6823a] transition-colors"
                 >
                   <span>Discover Our Colombo Studio &amp; Standards</span>
                   <ArrowRight className="w-4 h-4 text-[#c5a052]" />
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -556,13 +555,13 @@ export default function HomePage() {
           )}
 
           <div className="mt-10 text-center">
-            <Link
-              href="/portfolio"
+            <a
+              href="/portfolio/"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white border border-[#d9d2c1] text-[#0b1d33] text-sm font-bold hover:bg-[#0b1d33] hover:text-white hover:border-[#0b1d33] transition-all"
             >
               <span>View Full Floor Plan Portfolio</span>
               <ArrowRight className="w-4 h-4 text-[#c5a052]" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -586,9 +585,9 @@ export default function HomePage() {
               const icons = [Layers, Sparkles, Compass, Building2];
               const Icon = icons[idx] || Layers;
               return (
-                <Link
+                <a
                   key={service.id}
-                  href={`/services#${service.id}`}
+                  href={`/services/#${service.id}`}
                   className="group rounded-3xl bg-white border border-[#e5e1d5] p-7 hover:border-[#c5a052] hover:shadow-[0_18px_45px_rgba(11,29,51,0.08)] transition-all flex flex-col justify-between"
                 >
                   <div>
@@ -615,7 +614,7 @@ export default function HomePage() {
                     </span>
                     <ArrowUpRight className="w-4 h-4 text-[#0b1d33] group-hover:text-[#c5a052] transition-colors" />
                   </div>
-                </Link>
+                </a>
               );
             })}
           </div>
@@ -711,19 +710,19 @@ export default function HomePage() {
                 prompt response directly from our Colombo studio.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/contact"
+                <a
+                  href="/contact/"
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#c5a052] text-[#0b1d33] text-sm font-bold hover:bg-[#dcb96d] transition-colors"
                 >
                   <span>Contact Our Studio</span>
                   <ArrowUpRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/services"
+                </a>
+                <a
+                  href="/services/"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/20 text-white text-sm font-semibold hover:border-[#c5a052] hover:text-[#e7ca84] transition-colors"
                 >
                   <span>Explore Services</span>
-                </Link>
+                </a>
               </div>
             </div>
           </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import {
   Globe2,
   Award,
@@ -253,13 +252,13 @@ export default function AboutPage() {
                 turnaround for your listings.
               </p>
             </div>
-            <Link
-              href="/contact"
+            <a
+              href="/contact/"
               className="shrink-0 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#c5a052] text-[#0b1d33] text-sm font-bold hover:bg-[#dcb96d] transition-colors"
             >
               <span>Talk to Our Team</span>
               <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>

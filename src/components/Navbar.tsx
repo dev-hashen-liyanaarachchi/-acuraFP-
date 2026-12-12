@@ -1,17 +1,16 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
-  { href: "/services", label: "Services" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/contact", label: "Contact Us" },
+  { href: "/about/", label: "About Us" },
+  { href: "/services/", label: "Services" },
+  { href: "/portfolio/", label: "Portfolio" },
+  { href: "/contact/", label: "Contact Us" },
 ];
 
 export function Navbar() {
@@ -28,6 +27,12 @@ export function Navbar() {
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
+  function isActive(href: string) {
+    if (href === "/") return pathname === "/" || pathname === "";
+    const clean = href.replace(/\/$/, "");
+    return pathname === clean || pathname.startsWith(`${clean}/`);
+  }
 
   return (
     <header
@@ -55,19 +60,16 @@ export function Navbar() {
 
       {/* Main Navigation Row */}
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <Link href="/" className="group focus:outline-none">
+        <a href="/" className="group focus:outline-none">
           <BrandLogo variant="light" showTagline />
-        </Link>
+        </a>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1 lg:gap-2">
           {NAV_LINKS.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+            const active = isActive(item.href);
             return (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
                 className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${
@@ -80,20 +82,20 @@ export function Navbar() {
                 {active && (
                   <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#c5a052]" />
                 )}
-              </Link>
+              </a>
             );
           })}
         </nav>
 
         {/* CTA Button */}
         <div className="hidden md:flex items-center gap-3">
-          <Link
-            href="/contact"
+          <a
+            href="/contact/"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0b1d33] text-white text-sm font-semibold hover:bg-[#143052] transition-all shadow-sm hover:shadow-md border border-[#0b1d33]"
           >
             <span>Start a Project</span>
             <ArrowUpRight className="w-4 h-4 text-[#c5a052]" />
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Hamburger */}
@@ -111,14 +113,12 @@ export function Navbar() {
       {mobileOpen && (
         <div className="md:hidden bg-white border-t border-[#e5e2da] px-5 pt-4 pb-6 space-y-2 shadow-xl">
           {NAV_LINKS.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+            const active = isActive(item.href);
             return (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
+                onClick={() => setMobileOpen(false)}
                 className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                   active
                     ? "bg-[#0b1d33] text-white"
@@ -126,17 +126,18 @@ export function Navbar() {
                 }`}
               >
                 {item.label}
-              </Link>
+              </a>
             );
           })}
           <div className="pt-3 border-t border-[#ece9e0] flex flex-col gap-2">
-            <Link
-              href="/contact"
+            <a
+              href="/contact/"
+              onClick={() => setMobileOpen(false)}
               className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#c5a052] text-[#0b1d33] font-semibold"
             >
               <span>Request a Floor Plan</span>
               <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            </a>
           </div>
         </div>
       )}

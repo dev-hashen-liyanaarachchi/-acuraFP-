@@ -244,6 +244,26 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
+    // 0. Guard against browsers directly displaying raw Next.js RSC .txt payloads
+    if (
+      request.method === "GET" &&
+      (url.pathname === "/index.txt" || url.pathname.endsWith("/index.txt"))
+    ) {
+      const accept = request.headers.get("Accept") || "";
+      const isRscFetch =
+        request.headers.get("RSC") === "1" ||
+        url.searchParams.has("_rsc") ||
+        !accept.includes("text/html");
+
+      if (!isRscFetch) {
+        const cleanPath =
+          url.pathname === "/index.txt"
+            ? "/"
+            : url.pathname.replace(/\/index\.txt$/, "/");
+        return Response.redirect(new URL(cleanPath, url.origin).toString(), 302);
+      }
+    }
+
     // 1. Live Email Service Configuration Check
     if (url.pathname === "/api/contact/status" && request.method === "GET") {
       const hasApiKey = Boolean(env.RESEND_API_KEY?.trim());

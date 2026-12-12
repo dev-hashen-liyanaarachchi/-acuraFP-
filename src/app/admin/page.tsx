@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import type { Session } from "@supabase/supabase-js";
 import {
   Shield,
@@ -583,9 +582,9 @@ export default function AdminPage() {
       <div className="min-h-screen bg-[#0b1d33] bg-blueprint-grid flex flex-col items-center justify-center p-5">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
-            <Link href="/" className="inline-block">
+            <a href="/" className="inline-block">
               <BrandLogo variant="dark" showTagline />
-            </Link>
+            </a>
           </div>
 
           <div className="rounded-3xl bg-white p-8 shadow-2xl border border-[#c5a052]/35 space-y-6">
@@ -665,13 +664,13 @@ export default function AdminPage() {
           </div>
 
           <div className="text-center">
-            <Link
+            <a
               href="/"
               className="inline-flex items-center gap-1.5 text-xs text-[#b5c4d6] hover:text-[#e7ca84]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Return to acuraFP Website</span>
-            </Link>
+            </a>
           </div>
         </div>
       </div>
@@ -708,13 +707,13 @@ export default function AdminPage() {
               />
               <span className="hidden sm:inline">Refresh</span>
             </button>
-            <Link
+            <a
               href="/"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5 text-[#c5a052]" />
               <span className="hidden sm:inline">View Live Site</span>
-            </Link>
+            </a>
             <button
               type="button"
               onClick={handleLogout}

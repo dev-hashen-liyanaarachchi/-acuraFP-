@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import { Mail, MapPin, Globe2, Phone, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -34,18 +33,18 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               {[
                 { href: "/", label: "Home" },
-                { href: "/about", label: "About Us" },
-                { href: "/services", label: "Services" },
-                { href: "/portfolio", label: "Portfolio" },
-                { href: "/contact", label: "Contact Us" },
+                { href: "/about/", label: "About Us" },
+                { href: "/services/", label: "Services" },
+                { href: "/portfolio/", label: "Portfolio" },
+                { href: "/contact/", label: "Contact Us" },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <a
                     href={link.href}
                     className="text-[#c1cedd] hover:text-[#e5c984] transition-colors"
                   >
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -58,29 +57,29 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm text-[#c1cedd]">
               <li>
-                <Link href="/services#2d-floor-plans" className="hover:text-[#e5c984] transition-colors">
+                <a href="/services/#2d-floor-plans" className="hover:text-[#e5c984] transition-colors">
                   2D Floor Plans
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="/services#3d-floor-plans" className="hover:text-[#e5c984] transition-colors">
+                <a href="/services/#3d-floor-plans" className="hover:text-[#e5c984] transition-colors">
                   3D Isometric Plans
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="/services#site-master-plans" className="hover:text-[#e5c984] transition-colors">
-                  Site & Lot Plans
-                </Link>
+                <a href="/services/#site-master-plans" className="hover:text-[#e5c984] transition-colors">
+                  Site &amp; Lot Plans
+                </a>
               </li>
               <li>
-                <Link href="/services#commercial-development" className="hover:text-[#e5c984] transition-colors">
+                <a href="/services/#commercial-development" className="hover:text-[#e5c984] transition-colors">
                   Commercial Plans
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="/services#sketch-matterport-redraw" className="hover:text-[#e5c984] transition-colors">
-                  Scan & Sketch Redraws
-                </Link>
+                <a href="/services/#sketch-matterport-redraw" className="hover:text-[#e5c984] transition-colors">
+                  Scan &amp; Sketch Redraws
+                </a>
               </li>
             </ul>
           </div>
@@ -146,13 +145,13 @@ export function Footer() {
                 </div>
               </li>
             </ul>
-            <Link
-              href="/contact"
+            <a
+              href="/contact/"
               className="inline-flex items-center gap-2 mt-2 px-4 py-2.5 rounded-full bg-[#c5a052] text-[#0b1d33] text-xs font-bold uppercase tracking-wider hover:bg-[#d8b76d] transition-colors"
             >
               <span>Send Your Brief</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
+            </a>
           </div>
         </div>
 
