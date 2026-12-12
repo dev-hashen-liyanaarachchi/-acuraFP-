@@ -6,6 +6,7 @@ import { fetchFloorPlans } from "@/lib/dataService";
 import type { FloorPlanItem } from "@/lib/types";
 import { FloorPlanLightbox } from "@/components/FloorPlanLightbox";
 import { Pagination } from "@/components/Pagination";
+import { AppLink } from "@/components/AppLink";
 
 const CATEGORIES = [
   "All",
@@ -239,13 +240,13 @@ export default function PortfolioPage() {
 
           {/* Bottom CTA */}
           <div className="mt-16 text-center">
-            <a
+            <AppLink
               href="/contact/"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0b1d33] text-white text-sm font-bold hover:bg-[#143052] transition-colors"
             >
               <span>Want a Custom Floor Plan Like These?</span>
               <ArrowUpRight className="w-4 h-4 text-[#c5a052]" />
-            </a>
+            </AppLink>
           </div>
         </div>
       </section>

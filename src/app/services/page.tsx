@@ -13,6 +13,7 @@ import { SERVICES_CATALOG } from "@/lib/defaultData";
 import { fetchSiteMedia } from "@/lib/dataService";
 import type { SiteMediaItem } from "@/lib/types";
 import { BlueprintPlaceholder } from "@/components/BlueprintPlaceholder";
+import { AppLink } from "@/components/AppLink";
 
 export default function ServicesPage() {
   const [siteMedia, setSiteMedia] = useState<Record<string, SiteMediaItem>>({});
@@ -131,13 +132,13 @@ export default function ServicesPage() {
                       <FileCheck2 className="w-4 h-4 text-[#c5a052]" />
                       Outputs: PNG · JPG · PDF · Vector SVG / DWG
                     </span>
-                    <a
+                    <AppLink
                       href={`/contact/?service=${encodeURIComponent(service.title)}`}
                       className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0b1d33] text-white text-sm font-semibold hover:bg-[#143052] transition-colors"
                     >
                       <span>Order This Service</span>
                       <ArrowUpRight className="w-4 h-4 text-[#c5a052]" />
-                    </a>
+                    </AppLink>
                   </div>
                 </div>
               </div>
@@ -167,19 +168,19 @@ export default function ServicesPage() {
               </p>
             </div>
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
-              <a
+              <AppLink
                 href="/contact/?service=Agency%20White-Label%20Program"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#c5a052] text-[#0b1d33] text-sm font-bold hover:bg-[#dcb96d] transition-colors"
               >
                 <span>Request Custom Agency Template</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </a>
-              <a
+              </AppLink>
+              <AppLink
                 href="/portfolio/"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full border border-[#d9d2c1] text-[#0b1d33] text-sm font-semibold hover:border-[#0b1d33] transition-colors"
               >
                 <span>Browse Completed Samples</span>
-              </a>
+              </AppLink>
             </div>
           </div>
         </div>

@@ -2,6 +2,7 @@ import React from "react";
 import { Mail, MapPin, Globe2, Phone, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { AppLink } from "./AppLink";
 import { COMPANY_EMAIL } from "@/lib/emailjs";
 
 export function Footer() {
@@ -39,12 +40,12 @@ export function Footer() {
                 { href: "/contact/", label: "Contact Us" },
               ].map((link) => (
                 <li key={link.href}>
-                  <a
+                  <AppLink
                     href={link.href}
                     className="text-[#c1cedd] hover:text-[#e5c984] transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </AppLink>
                 </li>
               ))}
             </ul>
@@ -57,29 +58,29 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm text-[#c1cedd]">
               <li>
-                <a href="/services/#2d-floor-plans" className="hover:text-[#e5c984] transition-colors">
+                <AppLink href="/services/#2d-floor-plans" className="hover:text-[#e5c984] transition-colors">
                   2D Floor Plans
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="/services/#3d-floor-plans" className="hover:text-[#e5c984] transition-colors">
+                <AppLink href="/services/#3d-floor-plans" className="hover:text-[#e5c984] transition-colors">
                   3D Isometric Plans
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="/services/#site-master-plans" className="hover:text-[#e5c984] transition-colors">
+                <AppLink href="/services/#site-master-plans" className="hover:text-[#e5c984] transition-colors">
                   Site &amp; Lot Plans
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="/services/#commercial-development" className="hover:text-[#e5c984] transition-colors">
+                <AppLink href="/services/#commercial-development" className="hover:text-[#e5c984] transition-colors">
                   Commercial Plans
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="/services/#sketch-matterport-redraw" className="hover:text-[#e5c984] transition-colors">
+                <AppLink href="/services/#sketch-matterport-redraw" className="hover:text-[#e5c984] transition-colors">
                   Scan &amp; Sketch Redraws
-                </a>
+                </AppLink>
               </li>
             </ul>
           </div>
@@ -149,13 +150,13 @@ export function Footer() {
                 </div>
               </li>
             </ul>
-            <a
+            <AppLink
               href="/contact/"
               className="inline-flex items-center gap-2 mt-2 px-4 py-2.5 rounded-full bg-[#c5a052] text-[#0b1d33] text-xs font-bold uppercase tracking-wider hover:bg-[#d8b76d] transition-colors"
             >
               <span>Send Your Brief</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            </AppLink>
           </div>
         </div>
 

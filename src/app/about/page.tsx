@@ -15,6 +15,7 @@ import { INTERNATIONAL_MARKETS } from "@/lib/defaultData";
 import { fetchSiteMedia } from "@/lib/dataService";
 import type { SiteMediaItem } from "@/lib/types";
 import { BlueprintPlaceholder } from "@/components/BlueprintPlaceholder";
+import { AppLink } from "@/components/AppLink";
 
 export default function AboutPage() {
   const [siteMedia, setSiteMedia] = useState<Record<string, SiteMediaItem>>({});
@@ -252,13 +253,13 @@ export default function AboutPage() {
                 turnaround for your listings.
               </p>
             </div>
-            <a
+            <AppLink
               href="/contact/"
               className="shrink-0 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#c5a052] text-[#0b1d33] text-sm font-bold hover:bg-[#dcb96d] transition-colors"
             >
               <span>Talk to Our Team</span>
               <ArrowUpRight className="w-4 h-4" />
-            </a>
+            </AppLink>
           </div>
         </div>
       </section>

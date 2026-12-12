@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { AppLink } from "./AppLink";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -60,16 +61,16 @@ export function Navbar() {
 
       {/* Main Navigation Row */}
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <a href="/" className="group focus:outline-none">
+        <AppLink href="/" className="group focus:outline-none">
           <BrandLogo variant="light" showTagline />
-        </a>
+        </AppLink>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1 lg:gap-2">
           {NAV_LINKS.map((item) => {
             const active = isActive(item.href);
             return (
-              <a
+              <AppLink
                 key={item.href}
                 href={item.href}
                 className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${
@@ -82,20 +83,20 @@ export function Navbar() {
                 {active && (
                   <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#c5a052]" />
                 )}
-              </a>
+              </AppLink>
             );
           })}
         </nav>
 
         {/* CTA Button */}
         <div className="hidden md:flex items-center gap-3">
-          <a
+          <AppLink
             href="/contact/"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0b1d33] text-white text-sm font-semibold hover:bg-[#143052] transition-all shadow-sm hover:shadow-md border border-[#0b1d33]"
           >
             <span>Start a Project</span>
             <ArrowUpRight className="w-4 h-4 text-[#c5a052]" />
-          </a>
+          </AppLink>
         </div>
 
         {/* Mobile Hamburger */}
@@ -115,7 +116,7 @@ export function Navbar() {
           {NAV_LINKS.map((item) => {
             const active = isActive(item.href);
             return (
-              <a
+              <AppLink
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
@@ -126,18 +127,18 @@ export function Navbar() {
                 }`}
               >
                 {item.label}
-              </a>
+              </AppLink>
             );
           })}
           <div className="pt-3 border-t border-[#ece9e0] flex flex-col gap-2">
-            <a
+            <AppLink
               href="/contact/"
               onClick={() => setMobileOpen(false)}
               className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#c5a052] text-[#0b1d33] font-semibold"
             >
               <span>Request a Floor Plan</span>
               <ArrowUpRight className="w-4 h-4" />
-            </a>
+            </AppLink>
           </div>
         </div>
       )}
