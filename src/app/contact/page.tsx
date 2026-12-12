@@ -257,21 +257,18 @@ function ContactFormInner() {
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         <a
-                          href="tel:+942970301"
+                          href="tel:+94112970301"
                           className="text-[#d7e2ef] font-mono hover:text-[#e7ca84] transition-colors"
                         >
-                          +94 2970301
+                          +94 11 297 0301
                         </a>
                         <a
-                          href="tel:+942970301"
-                          title="Call +94 2970301"
+                          href="tel:+94112970301"
+                          title="Call +94 11 297 0301"
                           className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/10 hover:bg-[#c5a052] text-[#e7ca84] hover:text-[#0b1d33] transition-colors"
                         >
                           <Phone className="w-3.5 h-3.5" />
                         </a>
-                        <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/8 text-[#9cb0c7]">
-                          Call Only
-                        </span>
                       </div>
                     </div>
                   </div>

@@ -134,14 +134,18 @@ export function Footer() {
                 <Phone className="w-4 h-4 text-[#c5a052] shrink-0" />
                 <div className="flex items-center gap-2 flex-wrap">
                   <a
-                    href="tel:+942970301"
+                    href="tel:+94112970301"
                     className="font-mono hover:text-[#e5c984] transition-colors"
                   >
-                    +94 2970301
+                    +94 11 297 0301
                   </a>
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/8 text-[#9cb0c7]">
-                    Call Only
-                  </span>
+                  <a
+                    href="tel:+94112970301"
+                    title="Call +94 11 297 0301"
+                    className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/10 hover:bg-[#c5a052] text-[#e7ca84] hover:text-[#0b1d33] transition-colors"
+                  >
+                    <Phone className="w-3 h-3" />
+                  </a>
                 </div>
               </li>
             </ul>

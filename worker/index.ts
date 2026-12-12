@@ -200,7 +200,7 @@ function buildClientThankYouHtml(params: {
               <div style="margin-top:6px;">
                 Call / WhatsApp: <a href="tel:+94716226472" style="color:#e7ca84;text-decoration:none;">+94 71 622 6472</a>
                 &nbsp;·&nbsp;
-                Call: <a href="tel:+942970301" style="color:#e7ca84;text-decoration:none;">+94 2970301</a>
+                Call: <a href="tel:+94112970301" style="color:#e7ca84;text-decoration:none;">+94 11 297 0301</a>
               </div>
               <div style="margin-top:6px;"><a href="https://acurafp.com" style="color:#c5a052;text-decoration:none;">https://acurafp.com</a></div>
             </td>
