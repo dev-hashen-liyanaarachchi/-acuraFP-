@@ -102,7 +102,7 @@ export default function HomePage() {
               </div>
 
               <div className="space-y-3">
-                <h1 className="text-4xl sm:text-5xl xl:text-[58px] font-bold tracking-tight text-[#0b1d33] leading-[1.1]">
+                <h1 className="text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-bold tracking-tight text-[#0b1d33] leading-[1.15]">
                   Every Space Tells a{" "}
                   <span className="font-serif italic font-semibold text-gold-italic">
                     Story.
